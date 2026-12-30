@@ -1,0 +1,199 @@
+/* Elken navigation. Shared by the WP-side homepage and the independent shop. */
+@font-face{font-family:"Montserrat Fallback";font-weight:100 449;src:local("Arial"),local("ArialMT");size-adjust:111.65%;ascent-override:86.7%;descent-override:22.48%;line-gap-override:0%}
+@font-face{font-family:"Montserrat Fallback";font-weight:450 599;src:local("Arial"),local("ArialMT");size-adjust:113.33%;ascent-override:85.42%;descent-override:22.15%;line-gap-override:0%}
+@font-face{font-family:"Montserrat Fallback";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:109.54%;ascent-override:88.37%;descent-override:22.91%;line-gap-override:0%}
+
+/* Shop-only footer: the links and their order come from the WP footer. */
+.store-footer{background:#20282d;color:#fff;margin-top:clamp(36px,6vw,80px);padding:42px max(28px,calc((100% - 1240px)/2)) 82px;font:14px/1.6 Montserrat,Arial,sans-serif}.store-footer>a{display:inline-block}.store-footer img{display:block;width:130px;height:auto}.store-footer__cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 36px;margin-top:28px;padding-top:24px;border-top:1px solid #ffffff38}.store-footer h2{color:#fff;font-size:15px;margin:0 0 12px}.store-footer ul{list-style:none;margin:0;padding:0}.store-footer li+li{margin-top:6px}.store-footer a{color:#e0e5e8;text-decoration:none;overflow-wrap:anywhere}.store-footer a:hover,.store-footer a:focus-visible{text-decoration:underline;text-underline-offset:.2em;color:white}.store-footer a:focus-visible{outline:2px solid #a0d6ec;outline-offset:3px}body:has(>.store-footer):has(>.ek-floating-cart){padding-bottom:0}@media(max-width:800px){.store-footer__cols{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.store-footer{padding:30px 18px 82px}.store-footer__cols{gap:24px 18px}.store-footer li+li{margin-top:10px}}
+
+/* ---------- 1. Base ---------- */
+.ekn, .ekn *, .ekn *::before, .ekn *::after, .ekn-drawer, .ekn-drawer *, .ekn-drawer *::before, .ekn-drawer *::after { box-sizing: border-box; }
+.ekn, .ekn-drawer, .ekn-soon { --ink:#25292C; --head:#27282B; --muted:#5A6470; --blue:#202259; --blue-2:#33367A; --line:rgba(32,34,89,.10);
+  --panel:#E9EBF0; --util-h:38px; --main-h:72px; --side:40px;
+  font-family: Montserrat, "Montserrat Fallback", Arial, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.ekn { position: sticky; top: 0; left: 0; right: 0; z-index: 9999; }
+.ekn a, .ekn-drawer a { color: inherit; text-decoration: none; }
+.ekn button, .ekn-drawer button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; border-radius: 0; box-shadow: none; text-transform: none; letter-spacing: normal; line-height: inherit; min-height: 0; }
+.ekn button:hover, .ekn button:focus, .ekn-drawer button:hover, .ekn-drawer button:focus { background: none; color: inherit; }
+.ekn ul, .ekn-drawer ul { list-style: none; margin: 0; padding: 0; }
+.ekn :where(p), .ekn-drawer :where(p) { margin: 0; }
+.ekn :focus-visible, .ekn-drawer :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.ekn-wrap { max-width: 1605px; margin: 0 auto; padding: 0 var(--side); height: 100%; display: flex; align-items: center; }
+.ekn svg { display: block; flex: none; }
+
+/* ---------- 2. Row 1: utility bar ---------- */
+.ekn-util { height: var(--util-h); transition: height .25s ease; background: rgba(236,238,243,.80); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); font-size: 13px; font-weight: 500; color: var(--muted); position: relative; z-index: 3; }
+.ekn-util .ekn-wrap { justify-content: space-between; }
+.ekn-util__group { display: flex; align-items: stretch; height: 100%; gap: 4px; }
+.ekn-util__item { position: static; display: flex; align-items: center; height: 100%; }
+.ekn .ekn-util__btn, .ekn .ekn-util__link { display: flex; align-items: center; gap: 6px; height: 100%; padding: 0 10px; color: var(--muted); transition: color .15s; white-space: nowrap; }
+.ekn-util__btn:hover, .ekn-util__link:hover, .ekn-util__item.is-open > .ekn-util__btn { color: var(--blue); }
+.ekn-util__link.is-current, .ekn-util__btn.is-current { color: var(--blue); }
+.ekn-util__sep { width: 1px; background: var(--line); margin: 10px 4px; }
+.ekn-util__group--right .ekn-util__link:last-child { padding-right: 0; }
+.ekn-util__group--left .ekn-util__item:first-child .ekn-util__btn { padding-left: 0; }
+.ekn-chev { width: 10px; height: 10px; transition: transform .25s cubic-bezier(.22,.61,.36,1); }
+/* 23 Nov 2026: the chevron no longer flips. It always points down and moves 2px down on hover and while its menu is open. */
+.is-open > .ekn-util__btn .ekn-chev, .is-open > .ekn-nav__row .ekn-chev { transform: translateY(2px); }
+@media (hover: hover) { .ekn-util__btn:hover .ekn-chev, .ekn-nav__item:hover .ekn-nav__chevbtn .ekn-chev { transform: translateY(2px); } }
+
+/* ---------- 3. Row 2: main navigation ---------- */
+.ekn-main { height: var(--main-h); transition: height .25s ease; background: rgba(255,255,255,.75); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
+.ekn-main .ekn-wrap { gap: 32px; }
+.ekn-logo { display: flex; align-items: center; flex: none; height: 100%; }
+.ekn { --logo-w: 170px; }
+.ekn-logo img { width: var(--logo-w); height: auto; display: block; margin-left: -4px; transition: width .25s ease; }
+.ekn-nav { flex: 1 1 auto; min-width: 0; height: 100%; display: flex; justify-content: center; }
+.ekn-nav > ul { display: flex; align-items: stretch; height: 100%; gap: 26px; }
+.ekn-nav__item { position: static; display: flex; align-items: stretch; height: 100%; }
+.ekn-nav__row { display: flex; align-items: center; gap: 4px; height: 100%; position: relative; }
+.ekn-nav__row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--blue); transform: scaleX(0); transform-origin: left center; transition: transform .3s cubic-bezier(.22,.61,.36,1); }
+/* 23 Nov 2026: the underline also draws left to right on hover and retracts when the cursor leaves. */
+@media (hover: hover) { .ekn-nav__item:hover .ekn-nav__row::after { transform: scaleX(1); } }
+.ekn-nav__row:focus-within::after { transform: scaleX(1); }
+.ekn-nav__item.is-open .ekn-nav__row::after, .ekn-nav__item.is-current .ekn-nav__row::after { transform: scaleX(1); }
+.ekn .ekn-nav__link { display: flex; align-items: center; height: 100%; font-size: 15px; font-weight: 500; color: var(--ink); white-space: nowrap; transition: color .15s; }
+.ekn-nav__link:hover, .ekn-nav__item.is-open .ekn-nav__link, .ekn-nav__item.is-current .ekn-nav__link { color: var(--blue); }
+.ekn-nav__chevbtn { display: flex; align-items: center; justify-content: center; width: 20px; height: 28px; color: var(--muted); }
+.ekn-nav__item.is-open .ekn-nav__chevbtn { color: var(--blue); }
+.ekn-nav__item--promo .ekn-nav__link { color: #C2477F; }
+.ekn-nav__item--promo .ekn-nav__link:hover { color: #A83468; }
+
+.ekn-icons { display: flex; align-items: center; gap: 6px; flex: none; }
+.ekn-icon { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: var(--ink); transition: color .15s, background .15s; }
+.ekn-icon:hover { color: var(--blue); background: rgba(32,34,89,.06) !important; }
+.ekn-burger { display: none; }
+
+/* ---------- 4. Dropdown panels (shared) ---------- */
+.ekn-panel { position: absolute; z-index: 5; left: 0; display: none; background: var(--panel);
+  background-image: linear-gradient(135deg, #EEF0F4 0%, #E4E7EE 100%);
+  box-shadow: 0 18px 40px rgba(20,24,48,.14); border-top: 1px solid var(--line); max-width: calc(100vw - 48px); }
+/* 23 Nov 2026: dropdowns fade in with a slight lift instead of appearing at once (desktop header only; the phone drawer is unchanged). */
+.ekn .ekn-panel { display: flex; visibility: hidden; opacity: 0; transform: translateY(6px); pointer-events: none;
+  transition: opacity .18s ease-out, transform .22s cubic-bezier(.22,.61,.36,1), visibility 0s linear .22s; }
+.ekn .is-open > .ekn-panel { visibility: visible; opacity: 1; transform: none; pointer-events: auto;
+  transition: opacity .22s ease-out, transform .28s cubic-bezier(.22,.61,.36,1), visibility 0s; }
+.ekn--swap .ekn-panel { transition: none !important; }
+.ekn-panel--main { top: 100%; }
+.ekn-panel--util { top: 100%; z-index: 6; }
+.ekn-panel__body { display: flex; gap: 56px; padding: 34px 44px 38px; }
+.ekn-col { display: flex; flex-direction: column; gap: 26px; min-width: 170px; max-width: 240px; }
+.ekn-group__title { font-size: 15px; font-weight: 700; line-height: 24px; color: var(--head); margin: 0 0 8px; letter-spacing: 0; }
+.ekn-group__list a, .ekn-group__list .is-unavailable { display: block; font-size: 14px; font-weight: 500; line-height: 20px; padding: 6px 0; color: var(--ink); transition: color .15s; }
+.ekn-group__list a:hover { color: var(--blue); } /* underline: shared link animation, footer widget "Site interactions" */
+.ekn-group__list a.is-current { color: var(--blue); font-weight: 600; }
+.ekn .is-unavailable { color: #9AA1AA !important; cursor: not-allowed; }
+.ekn .is-unavailable small { display: block; font-size: 11px; font-weight: 500; }
+.ekn-panel__foot { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--blue); }
+/* .ekn-panel__foot underline: shared link animation, footer widget "Site interactions" */
+.ekn-panel__intro { font-size: 13px; line-height: 20px; color: var(--muted); margin: 0 0 18px; max-width: 420px; }
+
+/* Internal placeholder (not customer-facing) */
+.ekn-pending { display: inline-flex; align-items: center; gap: 6px; font-size: 12px !important; font-weight: 600 !important; font-style: italic; color: #B4235F !important;
+  border: 1px dashed #E06A9F; background: rgba(242,135,183,.12); padding: 2px 8px; line-height: 20px !important; }
+.ekn-pending::before { content: "INTERNAL"; font-style: normal; font-size: 10px; letter-spacing: .06em; background: #E06A9F; color: #fff; padding: 0 5px; }
+
+/* About Elken panel */
+.ekn-panel--util .ekn-panel__body { flex-direction: column; gap: 0; padding: 26px 32px 30px; }
+.ekn-panel--util .ekn-panel__cols { display: flex; gap: 48px; }
+
+/* ---------- 5. FMCG feature panel ---------- */
+.ekn-feature { position: relative; width: 300px; flex: none; color: #fff; padding: 30px 24px 24px; display: flex; flex-direction: column; gap: 12px;
+  background: #3a3532 center/cover no-repeat; }
+.ekn-feature::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,22,20,.66) 0%, rgba(25,22,20,.50) 55%, rgba(25,22,20,.70) 100%); }
+.ekn-feature > * { position: relative; }
+.ekn-feature__label { align-self: flex-start; font-size: 11px; font-weight: 600; letter-spacing: .06em; background: rgba(255,255,255,.18); padding: 4px 10px; }
+.ekn-feature__title { font-size: 18px; font-weight: 600; line-height: 24px; margin: 0; color: #fff; }
+.ekn-feature__text { font-size: 13px; line-height: 19px; margin: 0; color: rgba(255,255,255,.9); }
+.ekn-feature__cta { align-self: flex-start; background: #fff; color: var(--blue) !important; font-size: 14px; font-weight: 600; padding: 9px 16px; transition: background .15s; }
+.ekn-feature__cta:hover { background: #E9EBF5; }
+.ekn-feature__card { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff; color: var(--ink) !important; padding: 14px 14px 14px 16px; margin-top: auto; }
+.ekn-feature__card small { display: block; font-size: 10px; font-weight: 600; letter-spacing: .06em; color: var(--muted); margin-bottom: 3px; }
+.ekn-feature__card strong { font-size: 14px; font-weight: 600; }
+.ekn-feature__card img { width: 84px; height: 84px; object-fit: contain; }
+.ekn-feature__card:hover strong { color: var(--blue); }
+.ekn-feature__flag { align-self: flex-start; margin: -14px 0 2px; white-space: nowrap; }
+
+/* ---------- 6. Small dropdowns (country, language) ---------- */
+.ekn-mini { min-width: 220px; padding: 8px 0 10px; flex-direction: column; background: #fff; background-image: none; }
+.ekn .ekn-mini__opt, .ekn-drawer .ekn-mini__opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 9px 18px; font-size: 14px; font-weight: 500; color: var(--ink); text-align: left; }
+.ekn-mini__opt.is-current { color: var(--blue); font-weight: 600; }
+.ekn-mini__opt[aria-disabled="true"] { color: #9AA1AA; cursor: not-allowed; }
+.ekn-tag { font-size: 10px; font-weight: 600; letter-spacing: .04em; color: #8A6A14; background: #FFF3CF; padding: 2px 6px; white-space: nowrap; }
+.ekn-mini__note { font-size: 11px; line-height: 16px; color: var(--muted); padding: 8px 18px 0; margin-top: 6px; border-top: 1px solid var(--line); }
+
+/* ---------- 7. Coming soon note ---------- */
+.ekn-soon { position: fixed; z-index: 10001; background: #25292C; color: #fff; font-size: 12px; font-weight: 600; padding: 7px 12px; pointer-events: none; opacity: 0; transform: translateY(-4px); transition: opacity .15s, transform .15s; white-space: nowrap; }
+.ekn-soon.is-on { opacity: 1; transform: none; }
+
+/* ---------- 8. Laptop steps ---------- */
+@media (max-width: 1440px) { .ekn-nav > ul { gap: 22px; } .ekn-main .ekn-wrap { gap: 24px; } }
+@media (max-width: 1280px) { .ekn { --side: 28px; } .ekn-nav > ul { gap: 16px; } .ekn .ekn-nav__link { font-size: 14px; } .ekn-icon { width: 36px; } .ekn { --logo-w: 150px; } }
+@media (max-width: 1100px) { .ekn { --side: 20px; } .ekn-nav > ul { gap: 12px; } .ekn { --logo-w: 132px; } .ekn-main .ekn-wrap { gap: 16px; } .ekn-icons { gap: 0; } }
+@media (max-width: 1060px) { .ekn-nav > ul { gap: 10px; } .ekn .ekn-nav__link { font-size: 13.5px; } .ekn-nav__chevbtn { width: 18px; } .ekn-icon { width: 32px; } .ekn-main .ekn-wrap { gap: 14px; } }
+
+/* ---------- 8b. Scrolled: top bar folds away, menu row gets slimmer (desktop only) ---------- */
+.ekn--scrolled:not(.ekn--compact) { --main-h: 60px; }
+.ekn--scrolled:not(.ekn--compact) .ekn-util { height: 0; overflow: hidden; }
+.ekn--scrolled:not(.ekn--compact) .ekn-logo img { width: calc(var(--logo-w) * .85); }
+
+/* ---------- 9. Compact mode (tablet and phone): set by the script when the row no longer fits ---------- */
+.ekn--compact { --main-h: 64px; }
+.ekn--compact .ekn-util, .ekn--compact .ekn-nav { display: none; }
+.ekn--compact .ekn-main .ekn-wrap { justify-content: space-between; }
+.ekn--compact .ekn-burger { display: flex; }
+.ekn--compact { --logo-w: 132px; }
+@media (max-width: 767px) { .ekn--compact { --main-h: 60px; --side: 16px; } .ekn--compact { --logo-w: 118px; } .ekn--compact .ekn-icon { width: 40px; } }
+
+/* ---------- 10. Phone / tablet drawer ---------- */
+.ekn-drawer { position: fixed; inset: 0; z-index: 10000; visibility: hidden; }
+.ekn-drawer.is-open { visibility: visible; }
+.ekn-drawer__shade { position: absolute; inset: 0; background: rgba(20,24,40,.45); opacity: 0; transition: opacity .25s; }
+.ekn-drawer.is-open .ekn-drawer__shade { opacity: 1; }
+.ekn-drawer__panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: #fff; display: flex; flex-direction: column;
+  transform: translateX(100%); transition: transform .28s ease; }
+.ekn-drawer.is-open .ekn-drawer__panel { transform: none; }
+.ekn-drawer__top { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 12px 0 20px; border-bottom: 1px solid var(--line); flex: none; }
+.ekn-drawer__top img { width: 118px; height: auto; }
+.ekn-drawer__scroll { overflow-y: auto; flex: 1; padding: 8px 0 32px; -webkit-overflow-scrolling: touch; }
+.ekn-acc { border-bottom: 1px solid var(--line); }
+.ekn-acc__head { display: flex; align-items: stretch; min-height: 54px; }
+.ekn-drawer .ekn-acc__head > a, .ekn-drawer .ekn-acc__head > button.ekn-acc__label, .ekn-drawer .ekn-acc__head > span { flex: 1; display: flex; align-items: center; padding: 0 20px; font-size: 16px; font-weight: 600; color: var(--ink); text-align: left; }
+.ekn-acc__toggle { width: 56px; display: flex; align-items: center; justify-content: center; color: var(--muted); border-left: 1px solid var(--line) !important; }
+.ekn-acc__toggle .ekn-chev { width: 12px; height: 12px; }
+.ekn-acc.is-open .ekn-acc__toggle .ekn-chev { transform: rotate(180deg); }
+.ekn-acc__body { display: none; padding: 4px 20px 18px; background: #F5F6F9; }
+.ekn-acc.is-open > .ekn-acc__body { display: block; }
+.ekn-acc__body .ekn-group { padding-top: 14px; padding-bottom: 14px; } /* 19 Nov: more space before the next group */
+.ekn-acc__body .ekn-group__title { font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--blue); margin-bottom: 2px; } /* 19 Nov: was 13px grey; now larger and Elken Blue so titles stand apart from links */
+.ekn-acc__body .ekn-group__list a, .ekn-acc__body .ekn-group__list .is-unavailable { font-size: 15px; padding: 11px 0; }
+.ekn-acc__body .ekn-panel__foot { margin-top: 12px; padding: 8px 0; font-size: 14px; }
+.ekn-acc--plain .ekn-acc__head > a, .ekn-acc--plain .ekn-acc__head > button, .ekn-acc--plain .ekn-acc__head > span { font-weight: 500; }
+.ekn-drawer__label { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--muted); padding: 22px 20px 6px; text-transform: uppercase; }
+.ekn-drawer__settings { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 18px 20px 0; }
+.ekn-drawer .ekn-setting { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--line); padding: 10px 12px; text-align: left; }
+.ekn-setting small { font-size: 11px; color: var(--muted); font-weight: 500; }
+.ekn-setting span { font-size: 14px; font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; align-items: center; }
+.ekn-drawer .ekn-mini { position: static; display: none; box-shadow: none; border: 1px solid var(--line); margin: 8px 20px 0; max-width: none; }
+.ekn-drawer .ekn-mini.is-shown { display: flex; }
+html.ekn-lock, html.ekn-lock body { overflow: hidden; }
+
+/* ---------- 11. Preview bar (test pages only) ---------- */
+.ekn-preview { position: fixed; left: 16px; bottom: 16px; z-index: 10002; background: #1F2124; color: #fff; font: 500 12px/1.4 Montserrat, Arial, sans-serif;
+  padding: 12px 14px; box-shadow: 0 8px 24px rgba(0,0,0,.25); max-width: 340px; }
+.ekn-preview b { display: block; font-size: 12px; letter-spacing: .05em; color: #F287B7; margin-bottom: 6px; }
+.ekn-preview p { margin: 0 0 8px; color: #C9CDD3; }
+.ekn-preview .ekn-preview__row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; align-items: center; }
+.ekn-preview button, .ekn-preview a { font: 600 12px/1 Montserrat, Arial, sans-serif; color: #fff; background: #3A3D42; border: 0; padding: 7px 10px; cursor: pointer; border-radius: 0; text-decoration: none; }
+.ekn-preview button.is-on { background: #F287B7; color: #1F2124; }
+.ekn-preview__hide { position: absolute; top: 6px; right: 8px; background: none !important; padding: 2px 4px !important; color: #9AA1AA !important; }
+@media (max-width: 767px) { .ekn-preview { left: 8px; right: 8px; bottom: 8px; max-width: none; } }
+
+@media (prefers-reduced-motion: reduce) { .ekn *, .ekn *::after, .ekn-drawer * { transition: none !important; } .ekn .ekn-panel { transform: none !important; } }
+
+.ekn,.ekn-drawer{line-height:normal}
+.ekn .ekn-nav__item--promo [data-ek-store-link]{height:auto;align-self:center;padding:9px 20px;line-height:1.2;border-radius:3px;background:#202259;color:#fff!important;transition:background .15s,color .15s}
+.ekn .ekn-nav__item--promo [data-ek-store-link]:hover,.ekn .ekn-nav__item--promo [data-ek-store-link]:focus-visible{background:#2aa7cf}
+.ekn-nav__item--promo.is-current .ekn-nav__row::after{display:none}
+.ekn-drawer .ekn-acc__head>a[aria-current="page"]{color:var(--blue);font-weight:700}

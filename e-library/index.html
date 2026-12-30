@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>e-Library · Elken</title><link rel="icon" href="../wp-content/uploads/2026/05/cropped-favicon-32x32.webp"><style>
+:root{--navy:#202259;--ink:#17253a;--muted:#536477;--line:#dce3ea;--teal:#155e59;--bg:#f5f7fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif}button,select{font:inherit}button,a{touch-action:manipulation}
+.lib-shell{width:min(1160px,calc(100% - 44px));margin:auto}.lib-main{padding:30px 0 64px}.lib-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 24px}.lib-filters button,.lib-close{border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font-weight:650;cursor:pointer}.lib-filters button{padding:8px 15px;min-height:40px}.lib-filters button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.lib-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.lib-card{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);cursor:pointer;min-width:0}.lib-card:hover{border-color:#728e9c}.lib-cover{display:grid;place-items:center;position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#17495a,#243258);color:white}.lib-cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.lib-play{z-index:1;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;background:#16223ac9;font-size:17px}.lib-lock{position:absolute;top:10px;right:10px;width:27px;height:27px;display:grid;place-items:center;color:#fff;background:#17253a;border:1px solid #ffffff99;border-radius:50%;pointer-events:none}.lib-lock svg{height:15px;width:15px;display:block}.lib-info{display:grid;gap:5px;padding:14px 16px 18px}.lib-info b{font-size:17px;line-height:1.3}.lib-meta{font-size:12px;color:var(--muted)}.lib-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lib-dialog{width:min(780px,94vw);max-height:90dvh;border:1px solid var(--line);border-radius:15px;padding:20px;color:var(--ink);overflow:auto}.lib-dialog::backdrop{background:#12182bbf}.lib-dialog header{display:flex;align-items:center;justify-content:space-between;gap:8px}.lib-dialog h2{margin:0;font-size:21px}.lib-close{padding:6px 12px;font-size:18px}.lib-screen iframe,.lib-screen video{display:block;width:100%;aspect-ratio:16/9;background:#111827;border:0;margin:14px 0 8px}.lib-screen a{color:var(--teal)}.lib-main :focus-visible,.lib-dialog :focus-visible{outline:3px solid #277f8f;outline-offset:3px}
+@media(max-width:850px){.lib-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:550px){.lib-shell{width:calc(100% - 24px)}.lib-main{padding-top:18px}.lib-filters{gap:6px;margin-bottom:16px}.lib-filters button{padding:8px 12px}.lib-grid{grid-template-columns:1fr}}
+/* Library directory and adaptive navigation */
+#ekLibrary{scroll-margin-top:calc(var(--ekn-h,110px) + 12px)}
+.lib-shell{width:min(1392px,calc(100% - clamp(32px,7vw,110px)))}.lib-main{display:grid;grid-template-columns:minmax(230px,280px) minmax(0,1fr);gap:clamp(22px,3vw,46px);align-items:start;padding:32px 0 64px}.lib-results{min-width:0}.lib-side,.lib-sheet{background:#fff;border:1px solid #dce2eb;border-radius:16px;box-shadow:0 5px 22px #20345808;color:var(--ink)}.lib-side{position:sticky;top:calc(var(--ekn-h,110px) + 16px);max-height:calc(100dvh - var(--ekn-h,110px) - 32px);overflow:auto;padding:18px 12px}.lib-side h2,.lib-caption{margin:0;color:#566378;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.06em}.lib-side h2{padding:0 10px 12px}.lib-side ul,.lib-sheet ul,#crumbs ol{list-style:none;margin:0;padding:0}.lib-side ul ul,.lib-sheet ul ul{margin-left:10px;padding-left:6px;border-left:1px solid var(--line)}.lib-node{display:flex;align-items:center;padding:1px 3px;border-radius:8px;min-width:0}.lib-node.selected{background:#eaeefa;color:#22285c}.lib-node:hover:not(.selected){background:#f4f6fa}.lib-node button,.lib-folder,.lib-browse,#crumbs button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer}.lib-choose{flex:1;min-width:0;min-height:38px;display:flex;align-items:center;gap:7px;text-align:left;padding:6px 5px}.lib-label{flex:1;overflow-wrap:anywhere;line-height:1.35;font-size:14px}.selected .lib-label{font-weight:700}.lib-number{color:#59677b;font-size:12px;font-variant-numeric:tabular-nums}.lib-toggle{width:30px;min-height:38px;display:grid;place-items:center;flex:none;padding:0}.lib-indent{width:30px;flex:none}.lib-ico{width:17px;height:17px;display:inline-block;vertical-align:middle;flex:none}.lib-toggle .lib-ico{width:13px;height:13px}.lib-toggle[aria-expanded=true] svg{transform:rotate(90deg)}.lib-context,.lib-title-row{display:flex;align-items:center;gap:10px;justify-content:space-between}.lib-context{margin-bottom:13px}.lib-title-row{justify-content:flex-start;align-items:baseline;flex-wrap:wrap;margin-bottom:22px}.lib-title-row h1{color:var(--navy);margin:0;font-size:clamp(26px,3vw,39px);line-height:1.15;letter-spacing:-.035em;overflow-wrap:anywhere;scroll-margin-top:calc(var(--ekn-h,110px) + 16px)}#count{font-size:13px;color:var(--muted);white-space:nowrap}#crumbs{min-width:0}#crumbs ol{display:flex;align-items:center;flex-wrap:wrap;gap:4px;color:#536477;font-size:12px}#crumbs li{display:flex;gap:4px;align-items:center;overflow-wrap:anywhere}#crumbs li+li::before{content:'›';color:#778599}#crumbs button{padding:4px 2px}#crumbs button:hover{text-decoration:underline}#crumbs [aria-current]{font-weight:650;color:#293654}.lib-browse{display:none}.lib-caption{margin-bottom:9px}#folderSection{margin-bottom:24px}#folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(188px,100%),1fr));gap:9px}.lib-folder{display:flex;align-items:center;gap:9px;min-height:52px;text-align:left;padding:9px 12px;background:#fff;border:1px solid var(--line);border-radius:10px}.lib-folder:hover{border-color:#8793ad;background:#f9faff}.lib-folder .lib-ico:first-child{color:#485283}.lib-folder .lib-ico:last-child{width:12px;height:12px;color:#6d788b}.lib-grid{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:16px}.lib-meta{color:#516177}.lib-sheet{padding:0;width:min(460px,100%);max-height:82dvh;overflow:auto;overscroll-behavior:contain}.lib-sheet::backdrop{background:#14203581}.lib-sheet header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;padding:14px 18px;border-bottom:1px solid var(--line);z-index:1}.lib-sheet header h2{margin:0;font-size:18px}.lib-sheet nav{padding:8px 12px 20px}.lib-sheet .lib-toggle,.lib-sheet .lib-choose{min-height:44px}.lib-sheet :focus-visible{outline:3px solid #277f8f;outline-offset:-2px}body:has(.lib-sheet[open]){overflow:hidden}
+@media(max-width:900px){.lib-main{display:block}.lib-side{display:none}.lib-browse{display:inline-flex;align-items:center;gap:6px;flex:none;background:white;border:1px solid var(--line);min-height:40px;border-radius:9px;padding:6px 10px;font-size:13px;font-weight:650}.lib-sheet{margin:auto auto 0;border-radius:18px 18px 0 0;width:min(560px,100%);padding-bottom:env(safe-area-inset-bottom,0px)}}@media(max-width:550px){.lib-shell{width:calc(100% - 28px)}.lib-main{padding-top:18px}.lib-title-row{margin-bottom:17px}.lib-grid{grid-template-columns:1fr}#folders{grid-template-columns:repeat(2,minmax(0,1fr))}.lib-folder{gap:6px;padding:8px}.lib-folder .lib-number{display:none}.lib-folder .lib-label{font-size:13px}}
+</style><link rel="stylesheet" href="../official-static/wp-content/uploads/elementor/google-fonts/css/montserrat.css"><link rel="stylesheet" href="../shop-assets/site-navigation.css?v=nav-1"></head><body><div id="ekn-mount" data-wp-root="../" data-shop-url="shop/" data-section="e-library"></div><script src="../shop-assets/site-navigation.js?v=nav-2"></script><main class="lib-shell lib-main" id="ekLibrary" aria-label="e-Library">
+  <aside class="lib-side" aria-labelledby="sideTitle"><h2 id="sideTitle"></h2><nav id="categoryTree" aria-labelledby="sideTitle"></nav></aside>
+  <section class="lib-results" aria-labelledby="collectionTitle">
+    <div class="lib-context"><nav id="crumbs"></nav><button type="button" id="openCategories" class="lib-browse" aria-haspopup="dialog" aria-controls="categorySheet"></button></div>
+    <div class="lib-title-row"><h1 id="collectionTitle" tabindex="-1"></h1><span id="count" role="status" aria-live="polite"></span></div>
+    <section id="folderSection" aria-labelledby="folderTitle"><h2 class="lib-caption" id="folderTitle"></h2><div id="folders"></div></section>
+    <section aria-labelledby="videoTitle"><h2 class="lib-caption" id="videoTitle"></h2><div class="lib-grid" id="videos"></div></section>
+  </section>
+</main>
+<dialog id="categorySheet" class="lib-sheet" aria-labelledby="sheetTitle"><header><h2 id="sheetTitle"></h2><button id="closeCategories" type="button" class="lib-close">×</button></header><nav id="mobileTree" aria-labelledby="sheetTitle"></nav></dialog>
+<dialog class="lib-dialog" id="player" aria-labelledby="playing"><header><h2 id="playing"></h2><button type="button" class="lib-close" data-close="player">×</button></header><div class="lib-screen" id="screen"></div></dialog>
+<script src="../shop-assets/data.js?v=market-surface-2"></script><script data-site-shop="1" src="../site-shop.js?v=market-surface-2"></script><script>
+(function(){'use strict';const $=x=>document.getElementById(x);function stored(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}function txt(en,bm,cn){const l=stored('ek_site_lang');return l==='cn'?cn:l==='bm'?bm:en}function member(){const m=stored('ek_site_member');return !!(m&&m.id)}function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}let uploads=[],objectURL=null,active=null,token=0,dbp=null;
+// Each video can belong directly to a folder at any depth (one to five levels).
+const featured=[
+  ['IduS6BHfWoI','GenQi BES Massage Device',['GenQi','devices','massage','BES','overview'],'elken-genqi-bes-massage-device-video-IduS6BHfWoI.png','public'],
+  ['DRXOf20DX_k','Siltera · The Revolutionary Fabric',['Beauty','textiles','Siltera'],'elken-siltera-video-DRXOf20DX_k.webp','members'],
+  ['e9qBFdFZjo8','Cyanor Spiru · A Legacy Passed Through 30 Years of Love',['Health & Wellness','nutrition','Cyanor Spiru'],'elken-cyanor-spiru-video-e9qBFdFZjo8.webp','public'],
+  ['eAT2NkW2MrY','GenQi Hydrogen Inhaler',['GenQi','devices','hydrogen'],'elken-genqi-hydrogen-inhaler-video-eAT2NkW2MrY.webp','members']
+].map(([id,title,categoryPath,img,access])=>({id,title,categoryPath,cover:'../wp-content/uploads/2026/11/'+img,access,source:'youtube'}));
+// Demo market publication lists point at the same existing media; access stays on the item.
+const market=window.ElkenMarket?.code||'MY';
+const sgFeatured=['e9qBFdFZjo8','IduS6BHfWoI','eAT2NkW2MrY'];
+const published=market==='SG'?sgFeatured.map(id=>featured.find(item=>item.id===id)).filter(Boolean):featured;
+if(market==='SG')document.title='e-Library · Elken Singapore';
+function database(){if(!dbp)dbp=new Promise((resolve,reject)=>{if(!window.indexedDB){reject(Error('storage'));return}const req=indexedDB.open('elken-video-library',1);req.onupgradeneeded=()=>{req.result.createObjectStore('catalog',{keyPath:'id'});req.result.createObjectStore('media')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});return dbp}async function read(store,key){const db=await database();return new Promise((resolve,reject)=>{const s=db.transaction(store).objectStore(store),r=key==null?s.getAll():s.get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}// Visibility belongs to the catalogue; authentication is checked only when opening a video.
+const ungrouped='__other__', maxDepth=5, expanded=new Set();
+let nodes, selected, rootNode, catalog=[];
+function categoryPath(v){
+  const source=Array.isArray(v.categoryPath)?v.categoryPath:[v.category];
+  const parts=source.filter(p=>typeof p==='string'&&p.trim()).map(p=>p.trim()).slice(0,maxDepth);
+  return parts.length?parts:[ungrouped];
+}
+const names=new Map(Object.entries({
+  'Beauty':['Beauty','Kecantikan','美容'], 'Health & Wellness':['Health & Wellness','Kesihatan & Kesejahteraan','健康与保健'],
+  devices:['Devices','Peranti','仪器设备'], massage:['Massage devices','Peranti urut','按摩设备'], overview:['Product overview','Pengenalan produk','产品介绍'], hydrogen:['Hydrogen devices','Peranti hidrogen','氢气设备'],
+  textiles:['Textiles','Tekstil','纺织品'], nutrition:['Nutrition','Pemakanan','营养产品'], __other__:['Other videos','Video lain','其他视频']
+}));
+const label=s=>names.has(s)?txt(...names.get(s)):s;
+const allLabel=()=>txt('All videos','Semua video','全部视频');
+const treeLabel=()=>txt('Categories','Kategori','分类目录');
+function buildIndex(){
+  rootNode={key:'',name:'',children:[],parent:null,videos:[]}; nodes=new Map([['',rootNode]]); catalog=published.concat(uploads.filter(item=>(item.country||item.market||'MY')===market));
+  for(const video of catalog){
+    let n=rootNode; n.videos.push(video);
+    for(const part of categoryPath(video)){
+      const key=(n.key?n.key+'/':'')+encodeURIComponent(part);
+      if(!nodes.has(key)){const child={key,name:part,parent:n,children:[],videos:[]};nodes.set(key,child);n.children.push(child)}
+      n=nodes.get(key);n.videos.push(video);
+    }
+  }
+}
+function trail(n){const result=[];for(;n;n=n.parent)result.unshift(n);return result}
+const icon=(p)=>'<svg class="lib-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+const folderIcon=icon('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'), arrowIcon=icon('<path d="m9 5 7 7-7 7"/>'), browseIcon=icon('<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>');
+function treeHTML(){
+  function row(n){
+    const sel=n===selected, key=safe(n.key), title=n.parent?label(n.name):allLabel(), has=n.parent&&n.children.length, show=expanded.has(n.key);
+    const toggle=has?'<button type="button" class="lib-toggle" data-expand="'+key+'" aria-expanded="'+show+'" aria-label="'+safe((show?txt('Collapse','Tutup','收起'):txt('Expand','Buka','展开'))+' '+title)+'">'+arrowIcon+'</button>':'<span class="lib-indent"></span>';
+    return '<li><div class="lib-node'+(sel?' selected':'')+'">'+toggle+'<button type="button" class="lib-choose" data-go="'+key+'"'+(sel?' aria-current="true"':'')+'><span class="lib-label">'+safe(title)+'</span><span class="lib-number">'+n.videos.length+'</span></button></div>'+(has&&show?'<ul>'+n.children.map(row).join('')+'</ul>':'')+'</li>';
+  }
+  return '<ul>'+row(rootNode)+rootNode.children.map(row).join('')+'</ul>';
+}
+function route(){return location.hash.startsWith('#category/')?location.hash.slice(10):''}
+function applyRoute(){
+  const key=route();selected=nodes.get(key)||rootNode;
+  for(const n of trail(selected)) if(n.key&&n.children.length)expanded.add(n.key);
+  draw();
+}
+function selectCategory(key){
+  if(!nodes.has(key))return;
+  const hash='#category/'+key;
+  if(location.hash!==hash){try{history.pushState(null,'',hash)}catch(e){location.hash=hash}}
+  if($('categorySheet').open)$('categorySheet').close();
+  applyRoute();$('collectionTitle').focus({preventScroll:true});
+  const top=$('collectionTitle').getBoundingClientRect().top,header=$('ekn'),edge=header?Math.max(0,header.getBoundingClientRect().bottom):0;
+  if(top<edge+12)$('collectionTitle').scrollIntoView({block:'start'});
+}
+const lockIcon = '<span class="lib-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="11" rx="2.5"/><path d="M8 10.5v-3a4 4 0 0 1 8 0v3M12 15v2"/></svg></span>';
+function draw() {
+  const shown = selected.videos, path=trail(selected), title=selected.parent?label(selected.name):allLabel();
+  document.documentElement.lang=txt('en','ms','zh-Hans');
+  $('sideTitle').textContent=$('sheetTitle').textContent=treeLabel();
+  $('openCategories').innerHTML=browseIcon+'<span>'+treeLabel()+'</span>';
+  $('openCategories').setAttribute('aria-expanded',String($('categorySheet').open));
+  const tree=treeHTML();$('categoryTree').innerHTML=tree;$('mobileTree').innerHTML=tree;
+  $('crumbs').setAttribute('aria-label',txt('Category path','Laluan kategori','分类路径'));
+  $('crumbs').innerHTML='<ol>'+path.map((n,i)=>{const name=safe(n.parent?label(n.name):'e-Library');return '<li>'+(i===path.length-1?'<span aria-current="page">'+name+'</span>':'<button type="button" data-go="'+safe(n.key)+'">'+name+'</button>')+'</li>'}).join('')+'</ol>';
+  $('collectionTitle').textContent=title;
+  $('folderSection').hidden=!selected.children.length;
+  $('folderTitle').textContent=selected.parent?txt('Subcategories','Subkategori','子分类'):txt('Browse by category','Semak mengikut kategori','按分类浏览');
+  $('folders').innerHTML=selected.children.map(n=>'<button type="button" class="lib-folder" data-go="'+safe(n.key)+'">'+folderIcon+'<span class="lib-label">'+safe(label(n.name))+'</span><span class="lib-number">'+n.videos.length+'</span>'+arrowIcon+'</button>').join('');
+  $('videoTitle').textContent=selected.parent&&selected.children.length?txt('Videos in this branch','Video dalam cabang ini','本分类及下级的视频'):txt('Videos','Video','视频');
+  for(const b of [document.querySelector('[data-close="player"]'),$('closeCategories')])b.setAttribute('aria-label',txt('Close','Tutup','关闭'));
+  $('videos').innerHTML = shown.map(video => {
+    const gated = video.access === 'members';
+    const hint = txt('Sign-in required to watch','Log masuk untuk menonton','登录后观看');
+    return '<button type="button" class="lib-card" data-video="'+safe(video.id)+'" aria-haspopup="dialog">'+
+      '<span class="lib-cover">'+(video.cover ? '<img loading="lazy" src="'+safe(video.cover)+'" alt="">':'')+
+      '<span class="lib-play" aria-hidden="true">▶</span>'+(gated ? lockIcon : '')+'</span>'+
+      '<span class="lib-info"><b>'+safe(video.title)+'</b><span class="lib-meta">'+safe(categoryPath(video).map(label).filter((v,i,a)=>i===0||i===a.length-1).join(' · '))+'</span></span>'+
+      (gated ? '<span class="lib-sr">'+hint+'</span>':'')+'</button>';
+  }).join('');
+  $('count').textContent = shown.length + ' ' + txt(shown.length===1?'video':'videos','video','个视频');
+}
+function loginThen(fn){if(member())fn();else document.dispatchEvent(new CustomEvent('elken:library-login',{detail:{resume:function(){if(member())fn()}}}))}function clearPlayer(){token++;$('screen').replaceChildren();if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null}active=null}function stop(){if($('player').open)$('player').close();clearPlayer()}
+async function play(m){if(m.access==='members'&&!member()){loginThen(()=>play(m));return}clearPlayer();active=m;const n=token;$('playing').textContent=m.title;if(!$('player').open)$('player').showModal();if(m.source==='youtube'){const frame=document.createElement('iframe');frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(m.id);frame.title=m.title;frame.allow='encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';const link=document.createElement('a');link.href='https://www.youtube.com/watch?v='+encodeURIComponent(m.id);link.target='_blank';link.rel='noopener noreferrer';link.textContent=txt('Watch on YouTube if the player is unavailable','Tonton di YouTube jika pemain tidak tersedia','播放器无法加载？在 YouTube 观看');$('screen').append(frame,link);return}try{const blob=await read('media',m.id);if(n!==token||!$('player').open)return;if(m.access==='members'&&!member()){stop();return}if(!blob)throw Error('missing');objectURL=URL.createObjectURL(blob);const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=objectURL;v.onerror=()=>{const p=document.createElement('p');p.textContent=txt('This browser cannot play the file. Try an MP4 (H.264) copy.','Fail tidak dapat dimainkan. Cuba MP4 (H.264).','当前浏览器无法播放此文件，可改用 H.264 编码的 MP4。');$('screen').append(p)};$('screen').append(v)}catch(e){if(n===token)$('screen').textContent=txt('Video unavailable in this browser.','Video tidak tersedia dalam pelayar ini.','当前浏览器无法读取此视频。')}}
+$('videos').onclick=e=>{const b=e.target.closest('[data-video]');if(b){const m=catalog.find(x=>x.id===b.dataset.video);if(m)play(m)}};
+function onCategoryClick(e){
+  const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-go')){selectCategory(b.dataset.go);return}
+  if(!b.hasAttribute('data-expand'))return;
+  const key=b.dataset.expand;expanded.has(key)?expanded.delete(key):expanded.add(key);
+  const nav=b.closest('nav');nav.innerHTML=treeHTML();
+  const other=nav.id==='mobileTree'?$('categoryTree'):$('mobileTree');other.innerHTML=nav.innerHTML;
+  const next=[...nav.querySelectorAll('[data-expand]')].find(el=>el.dataset.expand===key);if(next)next.focus({preventScroll:true});
+}
+for(const id of ['categoryTree','mobileTree','folders','crumbs'])$(id).addEventListener('click',onCategoryClick);
+$('openCategories').onclick=()=>{const sheet=$('categorySheet');sheet.showModal();$('openCategories').setAttribute('aria-expanded','true');const target=$('mobileTree').querySelector('[aria-current]');if(target)target.focus()};
+$('closeCategories').onclick=()=>$('categorySheet').close();
+$('categorySheet').addEventListener('close',()=>{$('openCategories').setAttribute('aria-expanded','false')});
+$('categorySheet').addEventListener('click',e=>{if(e.target!==$('categorySheet'))return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()});
+window.addEventListener('resize',()=>{if(window.innerWidth>900&&$('categorySheet').open)$('categorySheet').close()});
+window.addEventListener('hashchange',applyRoute);window.addEventListener('popstate',applyRoute);
+$('player').addEventListener('close',clearPlayer);
+document.querySelector('[data-close="player"]').onclick=()=>$('player').close();
+function sessionCheck(){if(active&&active.access==='members'&&!member())stop();draw()}
+window.addEventListener('storage',e=>{if(!e.key||['ek_site_member','ek_site_lang'].includes(e.key))sessionCheck()});document.addEventListener('elken:identity-changed',sessionCheck);window.addEventListener('pageshow',sessionCheck);window.addEventListener('pagehide',stop);document.addEventListener('change',e=>{if(e.target.matches('.ek-site-lang__select'))draw()});buildIndex();applyRoute();read('catalog').then(rows=>{if(!rows.length)return;uploads=rows.sort((a,b)=>b.created-a.created);buildIndex();applyRoute()}).catch(()=>{});
+})();</script></body></html>

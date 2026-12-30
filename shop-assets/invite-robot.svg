@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="340" viewBox="0 0 330 340" fill="none" aria-hidden="true">
+<defs>
+ <linearGradient id="top" x2=".84" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff3b7"/><stop offset=".37" stop-color="#ffc46f"/><stop offset="1" stop-color="#ed811c"/></linearGradient>
+ <linearGradient id="front" x1="0" x2=".97" y2=".71"><stop stop-color="#fff0be"/><stop offset=".15" stop-color="#ffcb68"/><stop offset=".51" stop-color="#ff9824"/><stop offset=".86" stop-color="#f07709"/><stop offset="1" stop-color="#b94c05"/></linearGradient>
+ <linearGradient id="side" x1="0" y1=".1" x2="1" y2=".9"><stop stop-color="#ffad38"/><stop offset=".58" stop-color="#e56a08"/><stop offset="1" stop-color="#a93203"/></linearGradient>
+ <linearGradient id="red" x2=".5" y2="1"><stop stop-color="#ff6532"/><stop offset=".32" stop-color="#ff3214"/><stop offset=".66" stop-color="#b51c0a"/><stop offset="1" stop-color="#790e07"/></linearGradient>
+ <linearGradient id="metal" x2=".78" y2=".38"><stop stop-color="#a0aba6"/><stop offset=".3" stop-color="#fff9e7"/><stop offset=".48" stop-color="#d8d4c3"/><stop offset=".7" stop-color="#8e9390"/><stop offset="1" stop-color="#485454"/></linearGradient>
+ <linearGradient id="screen" x1=".13" y1="0" x2=".92" y2="1"><stop stop-color="#864023"/><stop offset=".37" stop-color="#51453b"/><stop offset=".67" stop-color="#333f3e"/><stop offset="1" stop-color="#1d292b"/></linearGradient>
+ <linearGradient id="key" x2=".45" y2="1"><stop stop-color="#fff9d8"/><stop offset=".46" stop-color="#d5d6ce"/><stop offset="1" stop-color="#878c88"/></linearGradient>
+ <radialGradient id="knob" cx=".34" cy=".22" r=".86"><stop stop-color="#ffaf62"/><stop offset=".3" stop-color="#fa4617"/><stop offset="1" stop-color="#94140c"/></radialGradient>
+ <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="3" dy="7" stdDeviation="5" flood-color="#284d42" flood-opacity=".28"/></filter>
+ <g id="k"><path d="M0 2 9 0 12 3 10 11 1 13-2 10Z" fill="#515855"/><path d="M0 2 9 0 10 3 8 9 0 10-1 8Z" fill="url(#key)"/></g>
+ <path id="cable" d="M261 190C305 208 300 261 273 282S214 295 221 271 250 255 251 239"/>
+</defs>
+<g transform="translate(6 -2) rotate(-4 175 163)" filter="url(#shadow)">
+<!-- Flexible telephone cord: highlights follow the corrugations. -->
+<use href="#cable" stroke="#6d7975" stroke-width="15" stroke-linecap="round"/><use href="#cable" stroke="#d9ded3" stroke-width="16" stroke-dasharray="3 3"/><use href="#cable" stroke="#f2f0e1" stroke-width="12" stroke-dasharray="1 5"/>
+<!-- Cream carrying handle and fine steel aerial. -->
+<path d="M100 48C101 15 219 13 241 47L244 61 228 63 219 49C202 35 134 38 123 51Z" fill="url(#metal)"/><path d="M101 46C108 20 198 14 226 35" stroke="#fff1d8" stroke-width="4" stroke-linecap="round"/>
+<!-- Body, cooling louvers, and keyboard neck. -->
+<path d="M103 145 207 135 221 164 198 193 103 198 86 177Z" fill="url(#side)"/><path d="M93 160 199 155 195 179 104 188 88 177Z" fill="#ffab30"/>
+<path d="M106 173 181 167M109 178 178 173" stroke="#ad4a0c" stroke-width="3" stroke-linecap="round"/>
+<!-- CRT housing, bevels and screen glass. -->
+<path d="M75 59Q77 53 84 52L189 35Q196 34 202 39L246 65 253 151 204 166 66 163Z" fill="url(#top)"/>
+<path d="M197 38 246 65Q251 68 251 76L253 151 207 165 194 144Z" fill="url(#side)"/>
+<path d="M76 60Q77 54 84 53L185 40Q194 38 196 48L203 152Q204 159 196 161L69 170Q62 171 64 163Z" fill="url(#front)"/>
+<path d="M73 65Q74 59 82 58L183 46" stroke="#ffdf99" stroke-width="4" stroke-linecap="round"/>
+<path d="M82 71 179 56Q185 55 185 62L189 143 77 153Z" fill="#ab330a"/><path d="M85 77 175 63Q181 62 181 69L184 138 83 148Z" fill="url(#red)"/>
+<path d="M89 84 174 71 177 133 87 141Z" fill="#ffb253"/><path d="M92 86 173 74 174 131 90 138Z" fill="url(#screen)"/>
+<path d="M94 90 169 79" stroke="#dbbeb0" stroke-opacity=".22" stroke-width="3"/><g transform="translate(109 112) rotate(-7)" fill="#d9ede0" font-family="monospace" font-size="7.5"><text>ELKEN</text><text y="9" font-size="5.5">INVITE_READY ▪</text></g>
+<path d="M209 123 233 132M210 128 229 135" stroke="#873b16" stroke-width="2" stroke-linecap="round"/>
+<ellipse cx="242" cy="115" rx="14" ry="21" transform="rotate(-20 242 115)" fill="#871c08"/><path d="M240 98C253 95 267 117 255 129L248 134C254 120 242 105 232 106Z" fill="url(#red)"/><ellipse cx="241" cy="117" rx="10" ry="15" transform="rotate(-23 241 117)" fill="url(#knob)"/>
+<path d="M214 59 223 62 222 66 212 62Z" fill="#555353"/><path d="M218 60 224 15" stroke="#555d5a" stroke-width="2.5" stroke-linecap="round"/><path d="M219 55 224 16" stroke="#e9e7dc" stroke-width="1"/>
+<!-- Cantilever keyboard deck with individual moulded keys. -->
+<path d="M101 187 203 177 219 198 196 222 91 238 73 221Z" fill="#c5570c"/><path d="M100 182 201 173 213 186 190 215 84 230 72 218Z" fill="url(#front)"/><path d="M100 187 195 179 186 207 87 220Z" fill="#494d45"/>
+<g transform="translate(103 189) skewX(-11)"><use href="#k"/><use href="#k" x="16" y="-2"/><use href="#k" x="32" y="-4"/><use href="#k" x="48" y="-6"/><use href="#k" x="64" y="-8"/><use href="#k" x="80" y="-10"/><use href="#k" x="-2" y="13"/><use href="#k" x="14" y="11"/><use href="#k" x="30" y="9"/><use href="#k" x="46" y="7"/><use href="#k" x="62" y="5"/><use href="#k" x="78" y="3"/></g>
+<!-- Oversized detached enter key. -->
+<g transform="translate(204 213) rotate(-25)"><path d="M0 0 70 0 77 8 77 34 7 35 0 28Z" fill="#991808"/><path d="M0 0 69 0 74 6 74 26 3 26Z" fill="url(#red)"/><path d="M6 3 66 3 68 8 8 8Z" fill="#ff7651"/><text x="12" y="21" fill="#ffd8b7" font-family="Arial,sans-serif" font-size="13" font-weight="900">INVITE ↵</text></g>
+<!-- Tape, paddle and loose hotkeys. -->
+<path d="M143 221 162 221 138 276 120 276Z" fill="url(#metal)"/><path d="M79 239 156 234 147 249 69 254Z" fill="#fba73f"/><path d="M79 243 150 239 141 256 64 258Z" fill="#80390c"/><path d="M77 246 153 243 143 261 62 264Z" fill="#ffc456"/><path d="m70 252 68-4" stroke="#cb8a28" stroke-width="2"/><ellipse cx="104" cy="243" rx="17" ry="5" fill="#f96816"/><ellipse cx="104" cy="242" rx="8" ry="2.5" fill="#753c2b"/>
+<g transform="translate(171 239) rotate(17)"><rect x="0" width="23" height="47" rx="4" fill="#ebeee5"/><path d="M6 10 17 11 15 32 5 32Z" fill="#374446"/><rect x="6" y="52" width="23" height="17" rx="4" fill="#ecefe9"/></g>
+<path d="m69 157-21 6-9 16 11 8 14-9 8-15" fill="url(#metal)"/>
+</g></svg>
