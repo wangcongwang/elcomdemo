@@ -2677,50 +2677,28 @@ body.elementor-editor-active .ekfp-source::before { content: "Featured Products 
   }
 
   var ARROW = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M13 8L8.5 3.5M13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.6"/></svg>';
-  /* BUY NOW LINKS (3 Dec 2026), from the Google Sheet "elken.com-update URL links", tab Product Links, column Elken App Links.
-     [address, 1] opens the Elken App link in a new tab and shows "on Elken eShop".
-     [address, 0] goes to the product page on this site (products with several sizes or a range).
-     A product not listed here shows no Buy Now. */
-  var BUY = {"/health-wellness/cyanor-spiru/":["/health-wellness/cyanor-spiru/",0],
-    "/health-wellness/spirulina/":["https://link.elkenapp.com/1YU17",1],
-    "/health-wellness/kington-isotonic/":["https://link.elkenapp.com/1wHi2",1],
-    "/health-wellness/kington-minerale/":["https://link.elkenapp.com/1YFSb",1],
-    "/health-wellness/ormega/":["https://link.elkenapp.com/1U0P2",1],
-    "/health-wellness/calmag/":["https://link.elkenapp.com/1s2ep",1],
-    "/health-wellness/velox-c/":["https://link.elkenapp.com/1nncS",1],
-    "/health-wellness/arosa-essential-oil-blend-massage-cream/":["https://link.elkenapp.com/1YFSl",1],
-    "/health-wellness/guasa-board/":["https://link.elkenapp.com/1PlM3",1],
-    "/health-wellness/laktoze-s/":["https://link.elkenapp.com/1wHhy",1],
-    "/health-wellness/win-tea/":["https://link.elkenapp.com/1BjJp",1],
-    "/health-wellness/livxtra-yang/":["https://link.elkenapp.com/1OSRW",1],
-    "/health-wellness/xeniji-sora/":["https://link.elkenapp.com/1U5Ci",1],
-    "/health-wellness/elfahex/":["https://link.elkenapp.com/1FYQq",1],
-    "/health-wellness/elg6-colostrum/":["/health-wellness/elg6-colostrum/",0],
-    "/health-wellness/c-joie-flex/":["https://link.elkenapp.com/1wBIo",1],
-    "/beauty/el-marino-yang/":["https://link.elkenapp.com/1ORXO",1],
-    "/beauty/ld-venus-gold/":["https://link.elkenapp.com/1YFCx",1],
-    "/beauty/elysyle-naru-hydra/":["https://link.elkenapp.com/1BjLl",1],
-    "/beauty/advanced-age-recovery/":["/beauty/advanced-age-recovery/#ek-range",0],
-    "/beauty/eternal-beauty-plus/":["https://link.elkenapp.com/1OSTS",1],
-    "/beauty/siltera/":["/beauty/siltera/#ek-range",0],
-    "/beauty/elysyle-charms-lingerie/":["/beauty/elysyle-charms-lingerie/#ek-range",0],
-    "/beauty/elysyle-dx-verve-lingerie/":["/beauty/elysyle-dx-verve-lingerie/#ek-range",0],
-    "/beauty/trigen-s/":["https://link.elkenapp.com/1nnd2",1],
-    "/genqi/genqi-hydrogen-inhaler/":["https://link.elkenapp.com/1KDRj",1],
-    "/genqi/bes-massage-device/":["https://link.elkenapp.com/1Plyb",1],
-    "/genqi/ginseng-essence-massage-cream/":["https://link.elkenapp.com/1KDTJ",1],
-    "/home-appliances/bio-pure-n-series/":["/home-appliances/bio-pure-n-series/#ek-range",0],
-    "/fmcg/elcafe/":["/fmcg/elcafe/#ek-range",0],
-    "/fmcg/pu-erh-tea/":["https://link.elkenapp.com/1PjY7",1],
-    "/fmcg/tricho-pro/":["https://link.elkenapp.com/1wHjE",1],
-    "/fmcg/elysyle-body-basics/":["https://link.elkenapp.com/1Ueok",1],
-    "/fmcg/elysyle-feminine-hygiene-wash/":["https://link.elkenapp.com/1s2gv",1],
-    "/fmcg/intimo-pro/":["/fmcg/intimo-pro/#ek-range",0],
-    "/fmcg/ox-oral-care/":["https://link.elkenapp.com/1B7Av",1],
-    "/fmcg/smartkleen/":["/fmcg/smartkleen/#ek-range",0]};
+  // Match WP editorial URLs to the active demo catalogue. Most paths already match;
+  // only list exceptions. Missing products and unpublished prices have no purchase CTA.
+  var shopAliases = {
+    '/health-wellness/arosa-essential-oil-blend-massage-cream/': 'P1001',
+    '/home-appliances/bio-pure-n-series/': 'P1002',
+    '/fmcg/pu-erh-tea/': 'P1005', '/fmcg/elysyle-feminine-hygiene-wash/': 'P1009',
+    '/fmcg/intimo-pro/': 'P1010', '/fmcg/ox-oral-care/': 'P1013',
+    '/genqi/ginseng-essence-massage-cream/': 'P1020', '/genqi/bes-massage-device/': 'P1021',
+    '/genqi/genqi-hydrogen-inhaler/': 'P1022'
+  };
+  function demoPurchaseUrl(path) {
+    var market=window.ElkenMarket, items=window.SHOP_DATA && window.SHOP_DATA.products;
+    if (!market || !Array.isArray(items)) return '';
+    var localPath=path.replace(/^\/beauty\//,'/elysyle/').slice(1)+'index.html';
+    var item=items.find(function(p){return p.path===localPath || p.id===shopAliases[path];});
+    if (!item || !Number.isFinite(item.retail) || item.retail<=0 || !Number.isFinite(item.dealer) || item.dealer<=0) return '';
+    var detail=new URL('shop/product.html',market.root); detail.searchParams.set('sku',item.id);
+    return market.href(detail.href);
+  }
   function cardHTML(path, c) {
-        var bu = BUY[path];
-    var buy = bu ? '<div class="ekps-c__buy">' + (c.price ? '<div class="ekps-price">' + c.price + '</div>' : '') + '<a class="ekps-btn" href="' + esc(full(bu[0])) + '"' + (bu[1] ? ' target="_blank" rel="noopener"' : '') + ' data-ekps-buy>Buy Now</a>' + '<p class="ekps-c__note"' + (bu[1] ? '' : ' style="visibility:hidden" aria-hidden="true"') + '>on Elken eShop</p>' + '</div>' : '';
+    var href=demoPurchaseUrl(path);
+    var buy = href ? '<div class="ekps-c__buy">' + (c.price ? '<div class="ekps-price">' + c.price + '</div>' : '') + '<a class="ekps-btn" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" data-ekps-buy>Buy Now</a><p class="ekps-c__note">on Elken Demo eShop</p></div>' : '';
     var img = c.picture ? '<img loading="lazy" loading="lazy" src="' + esc(full(c.picture)) + '" alt="' + esc(c.name) + '" width="230" height="230" decoding="async">' : '';
     return '<article class="ekps-c"><a class="ekps-c__pack" href="' + esc(full(path)) + '" aria-label="' + esc(c.name) + '">' + img + '</a>' +
       '<div class="ekps-c__body"><a class="ekps-c__info" href="' + esc(full(path)) + '">' +
