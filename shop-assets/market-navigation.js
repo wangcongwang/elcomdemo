@@ -13,11 +13,11 @@
   // Demo annotation: identify the rendered surface, not the country or a query-string role.
   function showPageSide(){
     var host=d.querySelector('#ekn .ekn-util__group--left')||d.querySelector('.ek-market-utility');if(!host)return;
-    var kind=!shop?'wp':/^(?:enrolment|registration-shop)(?:\/|$)/.test(path)||path==='shop/account/upgrade.html'?'upgrade':d.documentElement.dataset.ekStoreSurface;
-    if(!['wp','member','retail','upgrade'].includes(kind))return;
+    var kind=!shop?'wp':path==='enrolment/member.html'?'enrol':/^(?:enrolment|registration-shop)(?:\/|$)/.test(path)||path==='shop/account/upgrade.html'?'upgrade':d.documentElement.dataset.ekStoreSurface;
+    if(!['wp','member','retail','upgrade','enrol'].includes(kind))return;
     var badge=host.querySelector('.ek-side-badge');if(badge&&badge.dataset.side===kind)return;
     if(!badge){badge=node('span','ek-side-badge');badge.lang='zh-CN';host.prepend(badge);}
-    var labels={wp:'WP 官网侧',member:'H5会员商城侧',retail:'游客/ Customer商城侧',upgrade:'会员升级流程'};
+    var labels={wp:'WP 官网侧',member:'H5会员商城侧',retail:'游客/ Customer商城侧',upgrade:'会员升级流程',enrol:'H5会员商城侧 · 会员注册'};
     badge.dataset.side=kind;badge.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24">'+(kind==='wp'?'<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9h18M6 7h.2M8.5 7h.2M6.5 16l3-3 2 2 3.5-4 3.5 5"/>':kind==='upgrade'?'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 16V8m-4 4 4-4 4 4"/>':'<path d="M5 8h14l1.2 12H3.8L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>')+'</svg>';badge.append(node('span','',labels[kind]));
   }
   d.addEventListener('elken:surface-changed',showPageSide);
@@ -25,7 +25,35 @@
     showPageSide();
     d.querySelectorAll('button[aria-label="Country: Malaysia"],button[data-mini="ekn-dmini-country"]').forEach(function(b){(b.closest('.ekn-util__item')||b).hidden=true;});
   }
-  function stamp(x){if(!x.matches||!x.matches('a[href],area[href]')||x.hasAttribute('download'))return;var raw=x.getAttribute('href');if(!raw||raw[0]==='#')return;var next=m.href(raw);if(next!==raw)x.setAttribute('href',next);}
+  // The library is a public shop route. Retarget cached WP menus and newly inserted links too.
+  var mount=d.querySelector('#ekn-mount[data-shop-url]');
+  var wp=mount?new URL(mount.dataset.wpRoot||'./',d.baseURI):root;
+  var store=mount?new URL(mount.dataset.shopUrl,wp):new URL('shop/',root);
+  var library=new URL('e-library/',store), legacyLibrary=new URL('e-library/',wp);
+  function matchesLibrary(url,base){
+    return url.origin===base.origin && url.pathname.replace(/\/(?:index\.html)?$/,'')===base.pathname.slice(0,-1);
+  }
+  function stamp(x){
+    if(!x.matches||!x.matches('a[href],area[href]')||x.hasAttribute('download'))return;
+    var raw=x.getAttribute('href');if(!raw||raw[0]==='#')return;
+    var target=raw;
+    if(raw.indexOf('e-library')!==-1){
+      var u;try{u=new URL(raw,d.baseURI);}catch(e){return;}
+      if(matchesLibrary(u,legacyLibrary)||matchesLibrary(u,library)){
+        var dest=new URL(library.href), menu=x.closest('#ekn,.ekn-drawer');
+        // Only public browsing context crosses sites. A navigation link never grants a role.
+        var locale=menu?lang():u.searchParams.get('lang')||lang();
+        dest.searchParams.set('country',m.code);
+        if(['en','bm','cn'].includes(locale))dest.searchParams.set('lang',locale);
+        if(u.origin===dest.origin&&u.searchParams.has('ref'))dest.searchParams.set('ref',u.searchParams.get('ref'));
+        if(u.hash.startsWith('#category/'))dest.hash=u.hash;
+        target=dest.href;
+        x.setAttribute('data-ek-store-link','');x.removeAttribute('target');
+      }
+    }
+    var next=m.href(target);if(next!==raw)x.setAttribute('href',next);
+  }
+  function refreshLibraryLinks(){d.querySelectorAll('#ekn a[href*="e-library"],.ekn-drawer a[href*="e-library"]').forEach(stamp);}
   function walk(n){if(n.nodeType!==1)return;stamp(n);n.querySelectorAll('a[href],area[href]').forEach(stamp);}
   function tile(p){var link=a('',p.path,'ek-market-tile');var im=node('img');im.src=new URL(p.image,root).href;im.alt='';im.loading='lazy';link.append(im,node('span','',p.name));return link;}
   // Singapore WP editorial content. Only a matching local SKU may produce a store link.
@@ -113,15 +141,15 @@
     else{var sec=node('section','sg-detail'),wrap=inner(),copy=node('div');copy.append(a('← '+homeTitle,'','sg-text-link'),node('p','sg-eyebrow',pick[4]),node('h1','',pick[1]),node('p','sg-intro',pick[5]));var buy=shopLink(pick);if(buy){buy.className='sg-btn';copy.append(buy);}else copy.append(a(t('Explore the journal','Terokai jurnal','浏览生活专栏'),journal,'sg-btn'));wrap.append(img(pick[3],pick[1],true),copy);sec.append(wrap);view.append(sec,journalBlock(false));}
     return true;
   }
-  function renderWP(){if(!m.sg||shop||path==='e-library'||/^(?:account(?:\/|$)|registration\.html$)/.test(path))return;
-    var old=d.querySelector('main#content,.elementor-location-archive,.elementor-location-single,#ekLibrary');if(!old)return;
+  function renderWP(){if(!m.sg||shop||/^(?:account(?:\/|$)|registration\.html$)/.test(path))return;
+    var old=d.querySelector('main#content,.elementor-location-archive,.elementor-location-single');if(!old)return;
     // Retain the underlying widget nodes so their initialization callbacks do not fail; keep the MY edition out of view and keyboard navigation.
     old.classList.add('ek-market-replaced');old.hidden=true;old.inert=true;old.setAttribute('aria-hidden','true');var previous=d.getElementById('ek-market-content');if(previous)previous.remove();
     var view=node('main','ek-market-body');view.id='ek-market-content';view.tabIndex=-1;old.before(view);var skip=d.querySelector('.skip-link');if(skip)skip.href='#ek-market-content';
     var rows=window.SHOP_DATA.products;if(singaporeEdition(view,rows))return;
-    var product=rows.find(function(p){return p.path.replace(/\/index\.html$/,'')===path;}),home=!path,about=path==='about-us',contact=path==='contact-us',blog=path==='blog'||path==='blog/category/all',lib=path==='e-library',category=rows.some(function(p){return p.categoryKey===path;}),subtitle=t('Singapore demo edition','Edisi demo Singapura','新加坡演示版');
-    var title=home?t('Discover Elken Singapore','Terokai Elken Singapura','探索 Elken 新加坡'):product?product.name:about?t('About Elken Singapore','Tentang Elken Singapura','关于 Elken 新加坡'):contact?t('Contact · Singapore','Hubungi · Singapura','联系新加坡市场'):blog?t('Singapore journal','Jurnal Singapura','新加坡专栏'):lib?t('Singapore e-Library','e-Perpustakaan Singapura','新加坡电子资料库'):category?rows.find(function(p){return p.categoryKey===path;}).category:t('Not published in Singapore','Belum diterbitkan di Singapura','新加坡暂未发布此内容');
-    var lead=home?t('Start with three everyday essentials in the Singapore showcase. Explore each product story, then open the local shop to see its SGD demo price.','Terokai tiga pilihan harian dan lihat harga contoh SGD di kedai Singapura.','从三款日常精选开始，先了解商品，再到新加坡商城查看 SGD 演示价格。'):product?t('Featured in the Singapore everyday selection. See the Singapore shop for the demo price for your account type.','Pilihan harian Singapura. Lihat harga contoh mengikut jenis akaun anda.','本品属于新加坡日常精选。进入新加坡商城可查看当前身份对应的演示价格。'):about?t('This edition connects Singapore product guides with a dedicated local catalogue. Explore the selection below.','Edisi ini menghubungkan panduan produk Singapura dengan katalog tempatannya.','本演示将新加坡产品介绍连接到独立的当地目录，可从下方精选商品开始浏览。'):contact?t('Local contact details have not been supplied for this demo. Malaysia contact numbers and offices do not apply here.','Maklumat hubungan tempatan belum disediakan untuk demo ini.','尚未配置当地联系方式，因此不展示马来西亚的门店或电话号码。'):blog?t('Editor’s selection: three product guides for the Singapore demo.','Pilihan editor: tiga panduan produk untuk demo Singapura.','本期选读：三篇新加坡演示商品导览。'):lib?t('No Singapore resources have been published in this demo yet.','Belum ada sumber Singapura diterbitkan untuk demo ini.','此演示尚未发布新加坡资料，不展示马来西亚资源。'):category?t('Product guides published for this demo market.','Panduan produk pasaran demo ini.','本演示市场已发布的产品导览。'):t('There is no Singapore edition of this page. Browse local highlights or go to the Singapore shop.','Tiada edisi Singapura untuk halaman ini. Terokai katalog tempatan.','此页没有新加坡版本。可浏览当地精选内容或前往新加坡商城。');
+    var product=rows.find(function(p){return p.path.replace(/\/index\.html$/,'')===path;}),home=!path,about=path==='about-us',contact=path==='contact-us',blog=path==='blog'||path==='blog/category/all',category=rows.some(function(p){return p.categoryKey===path;}),subtitle=t('Singapore demo edition','Edisi demo Singapura','新加坡演示版');
+    var title=home?t('Discover Elken Singapore','Terokai Elken Singapura','探索 Elken 新加坡'):product?product.name:about?t('About Elken Singapore','Tentang Elken Singapura','关于 Elken 新加坡'):contact?t('Contact · Singapore','Hubungi · Singapura','联系新加坡市场'):blog?t('Singapore journal','Jurnal Singapura','新加坡专栏'):category?rows.find(function(p){return p.categoryKey===path;}).category:t('Not published in Singapore','Belum diterbitkan di Singapura','新加坡暂未发布此内容');
+    var lead=home?t('Start with three everyday essentials in the Singapore showcase. Explore each product story, then open the local shop to see its SGD demo price.','Terokai tiga pilihan harian dan lihat harga contoh SGD di kedai Singapura.','从三款日常精选开始，先了解商品，再到新加坡商城查看 SGD 演示价格。'):product?t('Featured in the Singapore everyday selection. See the Singapore shop for the demo price for your account type.','Pilihan harian Singapura. Lihat harga contoh mengikut jenis akaun anda.','本品属于新加坡日常精选。进入新加坡商城可查看当前身份对应的演示价格。'):about?t('This edition connects Singapore product guides with a dedicated local catalogue. Explore the selection below.','Edisi ini menghubungkan panduan produk Singapura dengan katalog tempatannya.','本演示将新加坡产品介绍连接到独立的当地目录，可从下方精选商品开始浏览。'):contact?t('Local contact details have not been supplied for this demo. Malaysia contact numbers and offices do not apply here.','Maklumat hubungan tempatan belum disediakan untuk demo ini.','尚未配置当地联系方式，因此不展示马来西亚的门店或电话号码。'):blog?t('Editor’s selection: three product guides for the Singapore demo.','Pilihan editor: tiga panduan produk untuk demo Singapura.','本期选读：三篇新加坡演示商品导览。'):category?t('Product guides published for this demo market.','Panduan produk pasaran demo ini.','本演示市场已发布的产品导览。'):t('There is no Singapore edition of this page. Browse local highlights or go to the Singapore shop.','Tiada edisi Singapura untuk halaman ini. Terokai katalog tempatan.','此页没有新加坡版本。可浏览当地精选内容或前往新加坡商城。');
     var guides={P1028:t('Start with the Elken Spirulina guide in our Singapore wellness collection. Open the shop to compare the local demo price for your account.','Mulakan dengan panduan Elken Spirulina dalam koleksi kesejahteraan Singapura. Lihat harga contoh mengikut akaun anda di kedai.','在新加坡健康精选中，从 Elken Spirulina 的产品导览开始。进入商城即可查看当前身份对应的本地演示价格。'),P1024:t('Calmag is the chewable-tablet selection in this Singapore edit. Find it alongside Spirulina in the local wellness catalogue.','Calmag ialah pilihan tablet kunyah dalam edisi Singapura. Cari bersama Spirulina dalam katalog kesejahteraan.','Calmag 是新加坡演示目录中的咀嚼片，与 Spirulina 同属健康精选；可在当地商城比较两款商品。'),P1013:t('Explore OX White Toothpaste in our Singapore daily-care selection. The shop card brings the account price and its local availability together.','Terokai OX White Toothpaste dalam pilihan penjagaan harian Singapura. Kad produk memaparkan harga mengikut akaun.','OX White Toothpaste 属于新加坡日常护理精选。到商城商品卡可查看本市场的演示售价与上架状态。')};if(product&&guides[product.id])lead=guides[product.id];
     var hero=node('section','ek-market-hero');hero.append(node('span','ek-market-kicker','ELKEN  /  SINGAPORE  ·  '+subtitle),node('h1','',title),node('p','',lead));
     if(product)hero.append(a(t('View in Singapore shop','Lihat di kedai Singapura','前往新加坡商城查看商品')+' ↗','shop/product.html?sku='+encodeURIComponent(product.id),'ek-market-cta',true));else hero.append(a(t('Singapore shop','Kedai Singapura','新加坡商城')+' →','shop/','ek-market-cta'));
@@ -142,7 +170,9 @@
     d.addEventListener('submit',function(e){var f=e.target;if(f.tagName!=='FORM'||(f.method||'get').toLowerCase()!=='get'||new URL(f.action||location.href,d.baseURI).origin!==location.origin)return;var field=f.querySelector('input[name="country"]');if(field&&field.type!=='hidden')return;if(!field){field=node('input');field.type='hidden';field.name='country';f.append(field);}field.value=m.code;},true);
     ['click','auxclick','contextmenu'].forEach(function(k){d.addEventListener(k,function(e){var link=e.target.closest&&e.target.closest('a[href]');if(link)stamp(link);},true);});
     var ob=new MutationObserver(function(list){var header=false;list.forEach(function(r){if(r.type==='attributes'){stamp(r.target);return;}r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;walk(n);if(n.id==='ekn'||n.classList.contains('ekn-util')||n.querySelector('#ekn,.ekn-util__group--right'))header=true;});});if(header){nav();trackHeader();}});ob.observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']});
-    d.addEventListener('change',function(e){if(!e.target.matches('.ek-site-lang__select'))return;setTimeout(function(){d.querySelectorAll('.ek-country-choice').forEach(function(x){x.replaceWith(selector());});renderWP();},0);});
+    d.addEventListener('change',function(e){if(!e.target.matches('.ek-site-lang__select'))return;refreshLibraryLinks();setTimeout(function(){d.querySelectorAll('.ek-country-choice').forEach(function(x){x.replaceWith(selector());});renderWP();},0);});
+    window.addEventListener('pageshow',refreshLibraryLinks);
+    window.addEventListener('storage',function(e){if(!e.key||e.key==='ek_site_lang')refreshLibraryLinks();});
   }
   if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();

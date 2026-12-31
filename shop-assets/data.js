@@ -752,5 +752,5 @@ window.SHOP_DATA.options = [
     feed.products=Object.keys(fixtures).map(function(id){var p=feed.products.find(function(x){return x.id===id;});return p&&Object.assign({},p,{retail:fixtures[id][0],dealer:fixtures[id][1],pv:fixtures[id][2],desc:'Singapore demo assortment · Sample price and BV only.'});}).filter(Boolean);
     feed.options=[];feed.meta={currency:'SGD',currencyLabel:'SGD',note:'Singapore demo assortment; not a live offer.'};
   }
-  if(src){var script=document.createElement('script');script.src=new URL('market-navigation.js?v=left-badge-library-1',src).href;document.head.appendChild(script);}
+  if(src){var script=document.createElement('script');script.src=new URL('market-navigation.js?v=member-enrolment-market-1',src).href;document.head.appendChild(script);}
 })();

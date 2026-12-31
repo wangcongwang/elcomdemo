@@ -97,6 +97,17 @@
 /* About Elken panel */
 .ekn-panel--util .ekn-panel__body { flex-direction: column; gap: 0; padding: 26px 32px 30px; }
 .ekn-panel--util .ekn-panel__cols { display: flex; gap: 48px; }
+/* The country picker keeps the utility bar visible in compact mode. Fit About Elken
+   to the phone even when its desktop columns are hidden behind the closed dropdown. */
+@media (max-width: 540px) {
+  .ekn--compact .ekn-util .ekn-panel--util:not(.ekn-mini) {
+    left: 16px !important; width: calc(100% - 32px); max-width: none;
+    max-height: calc(100dvh - 92px); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .ekn--compact .ekn-panel--util .ekn-panel__body { width: 100%; min-width: 0; padding: 16px; }
+  .ekn--compact .ekn-panel--util .ekn-panel__cols { flex-direction: column; gap: 16px; }
+  .ekn--compact .ekn-panel--util .ekn-col { min-width: 0; max-width: none; gap: 16px; }
+}
 
 /* ---------- 5. FMCG feature panel ---------- */
 .ekn-feature { position: relative; width: 300px; flex: none; color: #fff; padding: 30px 24px 24px; display: flex; flex-direction: column; gap: 12px;
@@ -170,6 +181,7 @@
 .ekn-acc__body .ekn-group__list a, .ekn-acc__body .ekn-group__list .is-unavailable { font-size: 15px; padding: 11px 0; }
 .ekn-acc__body .ekn-panel__foot { margin-top: 12px; padding: 8px 0; font-size: 14px; }
 .ekn-acc--plain .ekn-acc__head > a, .ekn-acc--plain .ekn-acc__head > button, .ekn-acc--plain .ekn-acc__head > span { font-weight: 500; }
+.ekn-drawer .ekn-acc__head > a[aria-current="page"] { color: var(--blue); background: #eff1f8; box-shadow: inset 3px 0 var(--blue); font-weight: 650; }
 .ekn-drawer__label { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--muted); padding: 22px 20px 6px; text-transform: uppercase; }
 .ekn-drawer__settings { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 18px 20px 0; }
 .ekn-drawer .ekn-setting { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--line); padding: 10px 12px; text-align: left; }

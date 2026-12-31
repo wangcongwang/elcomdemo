@@ -126,7 +126,7 @@
      3. ENGINE (no need to edit below)
      ===================================================================== */
   var libraryAfter = MENU.main.findIndex(function (m) { return m.id === 'fmcg'; });
-  if (libraryAfter !== -1) MENU.main.splice(libraryAfter + 1, 0, { id: 'e-library', label: 'e-Library', url: full('/e-library/index.html') });
+  if (libraryAfter !== -1) MENU.main.splice(libraryAfter + 1, 0, { id: 'e-library', label: 'e-Library', url: new URL('e-library/', STORE).href });
 
   mount.setAttribute('data-done', '1');
 
@@ -161,8 +161,9 @@
     return MENU.main.filter(function (m) { return !m.setting || on(m.setting); });
   }
   function hasDropdown(m) { return !!m.columns && !(m.single && cfg.singleProductMenus === 'link'); }
+  function isStoreSection(id) { return id === 'shop' || id === 'e-library'; }
   function itemIsCurrent(m) {
-    if (m.id === 'shop' || m.id === 'e-library') return mount.dataset.section === m.id;
+    if (isStoreSection(m.id)) return mount.dataset.section === m.id;
     if (location.origin !== new URL(SITE).origin) return false;
     if (m.match && path.indexOf(m.match) === 0) return true;
     if (isCurrent(m.url)) return true;
@@ -228,7 +229,7 @@
     var items = visibleMain().map(function (m) {
       var cls = 'ekn-nav__item' + (m.promo ? ' ekn-nav__item--promo' : '') + (itemIsCurrent(m) ? ' is-current' : '');
       if (!m.columns) {
-        var lab = m.url ? '<a class="ekn-nav__link"' + (m.id === 'shop' ? ' data-ek-store-link' : '') + (itemIsCurrent(m) ? ' aria-current="page"' : '') + ' href="' + esc(m.url) + '">' + esc(m.label) + '</a>'
+        var lab = m.url ? '<a class="ekn-nav__link"' + (isStoreSection(m.id) ? ' data-ek-store-link' : '') + (itemIsCurrent(m) ? ' aria-current="page"' : '') + ' href="' + esc(m.url) + '">' + esc(m.label) + '</a>'
                         : '<button type="button" class="ekn-nav__link" data-soon aria-describedby="ekn-soon">' + esc(m.label) + '</button>';
         return '<li class="' + cls + '"><div class="ekn-nav__row">' + lab + '</div></li>';
       }
@@ -258,7 +259,7 @@
     var b = '';
     visibleMain().forEach(function (m) {
       if (!m.columns) {
-        b += '<div class="ekn-acc ekn-acc--plain"><div class="ekn-acc__head">' + (m.url ? '<a' + (m.id === 'shop' ? ' data-ek-store-link' : '') + (itemIsCurrent(m) ? ' aria-current="page"' : '') + ' href="' + esc(m.url) + '">' + esc(m.label) + '</a>' : '<button type="button" class="ekn-acc__label" data-soon>' + esc(m.label) + '</button>') + '</div></div>';
+        b += '<div class="ekn-acc ekn-acc--plain"><div class="ekn-acc__head">' + (m.url ? '<a' + (isStoreSection(m.id) ? ' data-ek-store-link' : '') + (itemIsCurrent(m) ? ' aria-current="page"' : '') + ' href="' + esc(m.url) + '">' + esc(m.label) + '</a>' : '<button type="button" class="ekn-acc__label" data-soon>' + esc(m.label) + '</button>') + '</div></div>';
         return;
       }
       if (!hasDropdown(m)) {
@@ -301,8 +302,8 @@
       '<div class="ekn-preview__row"><a href="' + SITE + other[1] + '">Go to ' + other[0] + '</a></div></div>';
   }
 
-  // Store pages link OUT to WP content. WP documents keep their original target/defaults.
-  var storeSurface = mount.dataset.section === 'shop';
+  // Shop and e-Library are both store destinations; only WP content opens in a new tab.
+  var storeSurface = isStoreSection(mount.dataset.section);
   function newTab(a){a.target='_blank';a.rel='noopener noreferrer';}
   function routeContent(container){if(!storeSurface)return;container.querySelectorAll('a[href]:not([data-ek-store-link])').forEach(newTab);}
   // Read the actual WP footer menu, not a second business-maintained list. Only text and HTTP(S) links are copied.
