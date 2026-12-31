@@ -158,7 +158,7 @@
       guestCo: 'Buy without signing in',
       cartRetail: 'Retail price', cartMember: 'Member price',
       guestFootHint: 'Sign in for member pricing, or continue at retail prices.',
-      guestChoiceHint: 'Shop at retail prices without signing in. Enter your Customer registration and delivery details at checkout.',
+      guestChoiceHint: 'Shop without signing in. After your first successful checkout, a Customer account is created from your order details.',
       addedToCart: 'Added to cart',
       priceOnReq: 'Price on request — please contact customer support',
       priceOnReqShort: 'Price on request',
@@ -171,13 +171,13 @@
       signInTitle: 'Member sign in',
       signInLead: 'Sign in with your Member ID, Customer ID, phone, or email.',
       idEmailPhone: 'Member ID / Email / Phone',
-      idPh: 'e.g. ELK12345, CON90001, or +60123456789',
+      idPh: 'e.g. ELK12345, {demoCustomer}, or +60123456789',
       password: 'Password',
       pwPh: 'Your password',
       signInBtn: 'Sign in',
       newVisitor: 'New visitor?',
-      regAccount: 'Register an account',
-      demoHint: 'Demo Distributor: ELK12345 / demo123 · Demo Customer: CON90001 / demo123',
+      regAccount: 'Register as a Member',
+      demoHint: 'Demo Distributor: ELK12345 / demo123 · Demo Customer: {demoCustomer} / demo123',
       errEnterId: 'Enter your member ID, email, or phone',
       errEnterPw: 'Enter your password',
       errNotFound: 'Account not found. You can register at checkout.',
@@ -224,7 +224,7 @@
       bvSalesDate: 'BV Sales Date',
       dupHintText: 'Duplicate check demo: enter an existing phone/email (e.g. <b>+60198765432</b> / <b>consumer@elken.com</b>) to trigger inline Email OTP claim.',
       testOtpBtn: 'Test Duplicate OTP',
-      otpTriggered: 'Matched existing account CON90001. Click Send Email OTP below and enter 123456.',
+      otpTriggered: 'Matched an existing account. Click Send Email OTP below and enter 123456.',
       otpExistsTitle: 'Account Already Exists ({id} · {role})',
       otpExistsBody: 'Account ({contact}) is already registered. Verify Email OTP right here to claim your account (cart &amp; original sponsor preserved).',
       sendOtpBtn: 'Send Email OTP',
@@ -293,7 +293,7 @@
       done: 'Done',
       acctCenter: 'Member Account Center',
       acctGateSub: 'Sign in to view your Customer / Member profile, BV balance, order history, and upgrade options.',
-      demoConBtn: 'Demo Customer (CON90001)',
+      demoConBtn: 'Demo Customer ({demoCustomer})',
       demoDistBtn: 'Demo Distributor (ELK12345)',
       regConLink: 'Register Customer',
       regDistLink: 'Register Legacy Member',
@@ -308,7 +308,6 @@
       tabOrders: 'My Orders ({n})',
       tabProfile: 'Profile & Address',
       tabUpgrade: 'Upgrade to Member',
-      tabNetwork: 'Referral & Network',
       saveChanges: 'Save Changes',
       profileSaved: 'Profile saved',
       upgradeNow: 'Upgrade Now',
@@ -442,7 +441,7 @@
       guestCo: 'Beli tanpa log masuk',
       cartRetail: 'Harga runcit', cartMember: 'Harga ahli',
       guestFootHint: 'Log masuk untuk harga ahli atau teruskan dengan harga runcit.',
-      guestChoiceHint: 'Beli pada harga runcit tanpa log masuk. Isi maklumat pendaftaran Customer dan penghantaran semasa pembayaran.',
+      guestChoiceHint: 'Beli tanpa log masuk. Akaun Customer diwujudkan secara automatik selepas pembayaran pertama berjaya.',
       addedToCart: 'Ditambah ke troli',
       priceOnReq: 'Harga atas permintaan — sila hubungi khidmat pelanggan',
       priceOnReqShort: 'Harga atas permintaan',
@@ -455,13 +454,13 @@
       signInTitle: 'Log Masuk Ahli',
       signInLead: 'Log masuk menggunakan ID Ahli, ID Customer, telefon, atau e-mel anda.',
       idEmailPhone: 'ID Ahli / E-mel / Telefon',
-      idPh: 'cth. ELK12345, CON90001, atau +60123456789',
+      idPh: 'cth. ELK12345, {demoCustomer}, atau +60123456789',
       password: 'Kata Laluan',
       pwPh: 'Kata laluan anda',
       signInBtn: 'Log Masuk',
       newVisitor: 'Pengunjung baharu?',
-      regAccount: 'Daftar akaun',
-      demoHint: 'Demo Pengedar: ELK12345 / demo123 · Demo Customer: CON90001 / demo123',
+      regAccount: 'Daftar sebagai Member',
+      demoHint: 'Demo Pengedar: ELK12345 / demo123 · Demo Customer: {demoCustomer} / demo123',
       errEnterId: 'Masukkan ID ahli, e-mel atau telefon anda',
       errEnterPw: 'Masukkan kata laluan anda',
       errNotFound: 'Akaun tidak ditemui. Anda boleh mendaftar semasa pembayaran.',
@@ -508,7 +507,7 @@
       bvSalesDate: 'Tarikh Jualan BV',
       dupHintText: 'Demo sekatan pendua: masukkan telefon/e-mel sedia ada (cth. <b>+60198765432</b> / <b>consumer@elken.com</b>) untuk tuntutan OTP E-mel.',
       testOtpBtn: 'Uji OTP Pendua',
-      otpTriggered: 'Akaun sedia ada CON90001 ditemui. Klik Hantar OTP E-mel dan masukkan 123456.',
+      otpTriggered: 'Akaun sedia ada ditemui. Klik Hantar OTP E-mel dan masukkan 123456.',
       otpExistsTitle: 'Akaun Sudah Wujud ({id} · {role})',
       otpExistsBody: 'Akaun ({contact}) sudah berdaftar. Sahkan OTP E-mel di sini untuk menuntut akaun anda (troli &amp; penaja asal dikekalkan).',
       sendOtpBtn: 'Hantar OTP E-mel',
@@ -577,7 +576,7 @@
       done: 'Selesai',
       acctCenter: 'Pusat Akaun Ahli',
       acctGateSub: 'Log masuk untuk melihat profil Customer / Ahli, baki BV, sejarah pesanan, dan pilihan naik taraf.',
-      demoConBtn: 'Demo Customer (CON90001)',
+      demoConBtn: 'Demo Customer ({demoCustomer})',
       demoDistBtn: 'Demo Pengedar (ELK12345)',
       regConLink: 'Daftar Customer',
       regDistLink: 'Daftar Ahli Legacy',
@@ -592,7 +591,6 @@
       tabOrders: 'Pesanan Saya ({n})',
       tabProfile: 'Profil & Alamat',
       tabUpgrade: 'Naik Taraf ke Ahli',
-      tabNetwork: 'Rujukan & Rangkaian',
       saveChanges: 'Simpan Perubahan',
       profileSaved: 'Profil disimpan',
       upgradeNow: 'Naik Taraf Sekarang',
@@ -726,7 +724,7 @@
       guestCo: '不登录购买',
       cartRetail: '零售价', cartMember: '会员价',
       guestFootHint: '登录后享会员价，也可按零售价继续购买。',
-      guestChoiceHint: '无需登录即可按零售价购买。结算时填写消费会员注册及收货信息。',
+      guestChoiceHint: '无需单独注册。首次以游客身份成功结账后，系统会自动创建 Customer 账号。',
       addedToCart: '已加入购物车',
       priceOnReq: '价格需咨询 — 请联系客服支持',
       priceOnReqShort: '价格需咨询',
@@ -739,13 +737,13 @@
       signInTitle: '会员登录',
       signInLead: '支持使用会员号、Customer ID、手机号或邮箱登录。',
       idEmailPhone: '会员号 / 邮箱 / 手机号',
-      idPh: '例如 ELK12345、CON90001 或 +60123456789',
+      idPh: '例如 ELK12345、{demoCustomer} 或 +60123456789',
       password: '密码',
       pwPh: '请输入密码',
       signInBtn: '立即登录',
       newVisitor: '还没有账号？',
-      regAccount: '注册新账号',
-      demoHint: '演示经营者：ELK12345 / demo123 · 演示消费会员：CON90001 / demo123',
+      regAccount: '注册为 Member',
+      demoHint: '演示经营者：ELK12345 / demo123 · 演示消费会员：{demoCustomer} / demo123',
       errEnterId: '请输入会员号、邮箱或手机号',
       errEnterPw: '请输入密码',
       errNotFound: '未找到该账号，您可以直接在结账时注册。',
@@ -792,7 +790,7 @@
       bvSalesDate: 'BV 业绩归属日期',
       dupHintText: '防重拦截演示：输入已注册手机/邮箱（如 <b>+60198765432</b> / <b>consumer@elken.com</b>）将原地弹出 Email OTP 认领。',
       testOtpBtn: '一键测试防重OTP',
-      otpTriggered: '已命中已存在账号 CON90001，请在下方点击发送 Email OTP 并输入 123456 认领',
+      otpTriggered: '已找到现有账号，请在下方点击发送 Email OTP 并输入 123456 认领',
       otpExistsTitle: '检测到已有账号 ({id} · {role})',
       otpExistsBody: '账号（{contact}）已注册。请在此原地完成 Email OTP 验证并认领账号（保留当前购物车与原推荐关系）。',
       sendOtpBtn: '发送 Email OTP',
@@ -861,7 +859,7 @@
       done: '完成',
       acctCenter: '会员账户中心',
       acctGateSub: '登录后可查看 Customer / 会员资料、BV 余额、历史订单及升级会员入口。',
-      demoConBtn: '演示 Customer (CON90001)',
+      demoConBtn: '演示 Customer ({demoCustomer})',
       demoDistBtn: '演示经营者 (ELK12345)',
       regConLink: '注册 Customer',
       regDistLink: '注册老会员',
@@ -876,7 +874,6 @@
       tabOrders: '我的订单 ({n})',
       tabProfile: '个人资料与地址',
       tabUpgrade: '升级为会员',
-      tabNetwork: '推广与团队',
       saveChanges: '保存修改',
       profileSaved: '个人资料已保存',
       upgradeNow: '立即升级',
@@ -1000,6 +997,7 @@
   function T(key, vars) {
     var dict = I18N[S.lang] || I18N.en;
     var str = dict[key] != null ? dict[key] : (I18N.en[key] != null ? I18N.en[key] : key);
+    if (str.indexOf('{demoCustomer}')!==-1){var demo=registry().find(function(a){return a.legacyCustomerId==='CON90001'||a.memberId==='CON90001';});str=str.replace('{demoCustomer}',demo?demo.memberId:'—');}
     if (vars) {
       Object.keys(vars).forEach(function (k) {
         str = str.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]);
@@ -1207,6 +1205,33 @@
   var ORD_KEY = 'ek_site_orders';
   var COUNTRIES = ['MALAYSIA', 'SINGAPORE', 'BRUNEI', 'INDONESIA', 'CAMBODIA', 'HONG KONG, CHINA', 'TAIWAN, CHINA'];
 
+  // Customer numbers are business identifiers, persisted once; never derive them from contact data.
+  function customerNumber(accounts){
+    var used=new Set(accounts.map(function(a){return String(a.memberId);})), n;
+    do { n=String(10000000000+Math.floor(Math.random()*90000000000)); } while(used.has(n));
+    return n;
+  }
+  // Upgrade the local prototype's old Customer keys in place. Keep legacy login aliases and
+  // patch only account-reference fields, never order numbers, personal details or product IDs.
+  function normalizeCustomerNumbers(){
+    var accounts=registry(), changed=false, aliases=new Map();
+    accounts.forEach(function(a){
+      if(a.memberType==='consumer' && a.memberId && !/^[1-9]\d{10}$/.test(String(a.memberId))){
+        var old=String(a.memberId);a.legacyCustomerId=old;a.memberId=customerNumber(accounts);
+        if(a.id===old)a.id=a.memberId;if(old==='CON90001'&&a.prpBalance==null)a.prpBalance=180;changed=true;
+      }
+      if(a.legacyCustomerId)aliases.set(a.legacyCustomerId,a.memberId);
+    });
+    if(!aliases.size)return;
+    function patch(record,keys){var touched=false;if(record)keys.forEach(function(k){if(aliases.has(record[k])){record[k]=aliases.get(record[k]);touched=true;}});return touched;}
+    var orderKeys=['memberId','beneficiaryId'];
+    accounts.forEach(function(a){if(patch(a,['sponsor','pendingSponsorRef','pendingReferral']))changed=true;if(patch(a.registrationOrder,orderKeys))changed=true;});
+    if(changed)localStorage.setItem(REG_KEY,JSON.stringify(accounts));
+    var session=load('ek_site_member',null);if(patch(session,['id','memberId','sponsor']))save('ek_site_member',session);
+    var orders=load(ORD_KEY,[]),ordersChanged=false;if(Array.isArray(orders))orders.forEach(function(o){if(patch(o,orderKeys))ordersChanged=true;});if(ordersChanged)save(ORD_KEY,orders);
+    ['ek_demo_upgrade_application','ek_reg_login_flash'].forEach(function(k){var d;try{d=JSON.parse(sessionStorage.getItem(k));}catch(e){return;}if(patch(d,['consumerNo','id']))sessionStorage.setItem(k,JSON.stringify(d));});
+    aliases.forEach(function(id,old){['ek_registration_basket:','ek_reg_payment:'].forEach(function(prefix){var key=prefix+old,value=load(key,null);if(value==null)return;if(localStorage.getItem(prefix+id)===null){if(prefix==='ek_reg_payment:')patch(value,['id']);localStorage.setItem(prefix+id,JSON.stringify(value));}localStorage.removeItem(key);});});
+  }
   function registry() {
     var list = load(REG_KEY, null);
     if (!Array.isArray(list)) {
@@ -1230,7 +1255,7 @@
     }
     // Add the second local test consumer to existing demo registries as well.
     // Never reset an existing account, including one that has since upgraded.
-    if (!list.some(function (acc) { return acc.memberId === 'CON90002'; })) {
+    if (!list.some(function (acc) { return acc.memberId === 'CON90002' || acc.legacyCustomerId === 'CON90002'; })) {
       list.push({
         memberId: 'CON90002', memberType: 'consumer', level: 'Customer',
         name: 'Upgrade Demo 02', password: 'demo123', email: 'upgrade02@example.invalid',
@@ -1252,8 +1277,8 @@
     return orders;
   }
   function genMemberId(type) {
-    var prefix = type === 'consumer' ? 'CON' : 'ELK';
-    return prefix + String(Date.now()).slice(-5) + String(Math.floor(Math.random() * 90) + 10);
+    if(type==='consumer')return customerNumber(registry());
+    return 'ELK' + String(Date.now()).slice(-5) + String(Math.floor(Math.random() * 90) + 10);
   }
   function genOrderNo() {
     return 'MY' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + String(Math.floor(Math.random() * 9000) + 1000);
@@ -1296,7 +1321,7 @@
       var a=book[slot],fixed=!shippingSlot(slot),locked=fixed&&!!a,title=regCopy(slot,bm[i],cn[i]);
       var status=locked?regCopy('Read only','Baca sahaja','只读'):a?regCopy('Editable','Boleh disunting','可编辑'):regCopy('Not filled in','Belum diisi','待填写');
       var action=a?T('editAddrBtn'):fixed?regCopy('Fill in address','Isi alamat','填写地址'):regCopy('Add address','Tambah alamat','添加地址');
-      var detail=a?'<p><b>'+esc(a.recipName||'')+'</b><br>'+[a.addrLine1,a.addrLine2,[a.postcode,a.city].filter(Boolean).join(' '),a.state,a.country].filter(Boolean).map(esc).join('<br>')+'</p>':fixed?'<p>'+esc(regCopy('Locked after saving','Dikunci selepas disimpan','首次保存后锁定'))+'</p>':'';
+      var detail=a?'<p><b>'+esc(a.recipName||'')+'</b><br>'+[a.addrLine1,a.addrLine2,a.addrLine3,a.addrLine4,[a.postcode,a.city].filter(Boolean).join(' '),a.state,a.country].filter(Boolean).map(esc).join('<br>')+'</p>':fixed?'<p>'+esc(regCopy('Locked after saving','Dikunci selepas disimpan','首次保存后锁定'))+'</p>':'';
       return '<section class="ua-panel ua-address"><div class="ua-section-head"><h2>'+esc(title)+(fixed?' <sup>*</sup>':'')+'</h2><span class="ua-state">'+esc(status)+'</span></div>'+(title===slot?'':'<small>'+esc(slot)+'</small>')+detail+(locked?'':'<button type="button" class="ua-outline" data-address-slot="'+esc(slot)+'" aria-label="'+esc(action+' · '+title)+'">'+esc(action)+'</button>')+'</section>';
     }).join('')+'</div>';
   }
@@ -1436,6 +1461,8 @@
       country: acc.country || 'MALAYSIA',
       addrLine1: acc.addrLine1 || acc.address || '',
       addrLine2: acc.addrLine2 || '',
+      addrLine3: acc.addrLine3 || '',
+      addrLine4: acc.addrLine4 || '',
       postcode: acc.postcode || '',
       city: acc.city || '',
       state: acc.state || 'W.P. Kuala Lumpur',
@@ -1572,17 +1599,27 @@
   function buildAccountMenu(button){
     var wrap=document.createElement('div');wrap.className='ek-account-slot';wrap.appendChild(button);
     var menu=document.createElement('div');menu.id='ekHeaderAccountMenu';menu.className='ek-account-menu';menu.hidden=true;menu.setAttribute('role','menu');wrap.appendChild(menu);
-    var card=document.createElement('div');card.className='ua-menu-id';menu.appendChild(card);
-    var account=document.createElement('a'),out=document.createElement('button');account.href=market.href(shopAccountHref());out.type='button';
-    [account,out].forEach(function(el){el.tabIndex=-1;el.setAttribute('role','menuitem');menu.appendChild(el);});
-    function close(restore){var open=!menu.hidden;menu.hidden=true;if(S.member)button.setAttribute('aria-expanded','false');if(open&&restore)button.focus();}
-    function show(last){if(!S.member)return;menu.hidden=false;button.setAttribute('aria-expanded','true');(last?out:account).focus();}
+    var account=document.createElement('a'),out=document.createElement('button'),login=document.createElement('button'),join=document.createElement('a');
+    out.type=login.type='button';account.href=market.href(shopAccountHref());
+    [account,out,login,join].forEach(function(el){el.tabIndex=-1;el.setAttribute('role','menuitem');});
+    var previousRole=null;
+    function usesMenu(){return !!S.member || isShopSide();}
+    function items(){return S.member?[account,out]:[login,join];}
+    function close(restore){var open=!menu.hidden;menu.hidden=true;if(usesMenu())button.setAttribute('aria-expanded','false');if(open&&restore)button.focus();}
+    function show(last){if(!usesMenu())return;menu.hidden=false;button.setAttribute('aria-expanded','true');items()[last?1:0].focus();}
     button._toggleAccount=function(){if(menu.hidden)show(false);else close(true);};
-    button._refreshAccount=function(){card.hidden=!S.member||!$('#ekAccountRoot');card.textContent=card.hidden?'':(S.member.name||'')+' · •••• '+String(S.member.id).slice(-4);account.textContent=accountMenuTitle();out.textContent=T('signOut');menu.setAttribute('aria-label',accountMenuTitle());if(!S.member)close(menu.contains(document.activeElement));};
-    button.addEventListener('keydown',function(e){if(S.member&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();show(e.key==='ArrowUp');}});
-    menu.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close(true);}else if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();(e.key==='Home'?account:e.key==='End'?out:document.activeElement===account?out:account).focus();}else if(e.key==='Tab'){close(true);}});
+    button._refreshAccount=function(){
+      var role=S.member?'signed':'guest';
+      if(role!==previousRole){close(menu.contains(document.activeElement));menu.replaceChildren(...items());previousRole=role;}
+      account.textContent=accountMenuTitle();out.textContent=T('signOut');login.textContent=T('signInBtn');join.textContent=T('regAccount');if(!S.member&&isShopSide())join.href=registrationHref(false);
+      menu.setAttribute('aria-label',accountMenuTitle());button.title=usesMenu()?accountMenuTitle():T('signInBtn');button.setAttribute('aria-label',button.title);
+      button.setAttribute('aria-haspopup',usesMenu()?'menu':'dialog');if(usesMenu()){button.setAttribute('aria-controls',menu.id);button.setAttribute('aria-expanded',String(!menu.hidden));}else{button.removeAttribute('aria-controls');button.removeAttribute('aria-expanded');}
+    };
+    button.addEventListener('keydown',function(e){if(usesMenu()&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();show(e.key==='ArrowUp');}});
+    menu.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close(true);}else if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){var opts=items();e.preventDefault();(e.key==='Home'?opts[0]:e.key==='End'?opts[1]:document.activeElement===opts[0]?opts[1]:opts[0]).focus();}else if(e.key==='Tab'){close(true);}});
+    login.addEventListener('click',function(){close(true);openLogin();});
     out.addEventListener('click',function(){close(true);endSharedSession();});
-    account.addEventListener('click',function(){close(false);});
+    [account,join].forEach(function(link){link.addEventListener('click',function(){close(false);});});
     document.addEventListener('click',function(e){if(!wrap.contains(e.target))close(false);});
     document.addEventListener('focusin',function(e){if(!wrap.contains(e.target))close(false);});
     window.addEventListener('pagehide',function(){close(false);});
@@ -1620,15 +1657,10 @@
       member.addEventListener('click', function (e) {
         e.stopPropagation();
         syncPeerState();
-        if (S.member) {
-          if(member._toggleAccount)member._toggleAccount();
-          else if($('#ekAccountRoot'))window.scrollTo({top:0,behavior:'smooth'});
-          else goTo(shopAccountHref());
-        } else {
-          openLogin();
-        }
+        if (S.member || isShopSide()) member._toggleAccount();
+        else openLogin();
       });
-      var entry=storeHeader && !$('#ekAccountRoot') ? member : buildAccountMenu(member);
+      var entry=buildAccountMenu(member);
       if (burger) icons.insertBefore(entry, burger); else icons.appendChild(entry);
     }
 
@@ -1673,6 +1705,7 @@
   function closeModal(w) {
     if (!w) return;
     if (w.parentNode) w.parentNode.removeChild(w);
+    if (w._onDismiss) w._onDismiss();
     syncScrollLock();
     if(w._loginOpener && w._loginOpener.isConnected) w._loginOpener.focus();
   }
@@ -1884,8 +1917,8 @@
       '<label>' + esc(T('password')) + '<input id="ekSiteLoginPw" type="password" autocomplete="current-password" placeholder="' + esc(T('pwPh')) + '"></label>' +
       '<button class="ek-site-modal__primary" id="ekSiteLoginGo">' + esc(T('signInBtn')) + '</button>' +
       (isShopSide() && !libraryAccess ? '<button type="button" class="ek-site-guest-purchase" id="ekGuestPurchase" aria-describedby="ekGuestPurchaseHint">' + esc(T('guestCo')) + '</button>' +
-      '<p class="ek-site-modal__hint" id="ekGuestPurchaseHint">' + esc(T('guestChoiceHint')) + '</p>' +
-      '<div class="ek-site-modal__alt">' + esc(T('newVisitor')) + ' <a href="' + esc(registrationHref(fromCheckout)) + '" id="ekSiteToReg">' + esc(T('regAccount')) + '</a></div>' : '') +
+      '<p class="ek-site-modal__hint" id="ekGuestPurchaseHint">' + esc(T('guestChoiceHint')) + '</p>' : '') +
+      '<div class="ek-site-modal__alt">' + esc(T('newVisitor')) + ' <a href="' + esc(registrationHref(fromCheckout)) + '" id="ekSiteToReg">' + esc(T('regAccount')) + '</a></div>' +
       '<p class="ek-site-modal__hint">' + esc(T('demoHint')) + '</p>');
     var box=$('.ek-site-modal__box',w);box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label',T('signInTitle'));
     w._loginOpener=opener;var loginId=$('#ekSiteLoginId',w);loginId.focus();
@@ -1900,11 +1933,9 @@
       var pw = $('#ekSiteLoginPw', w).value || '';
       if (!key) { toast(T('errEnterId')); return; }
       if (!pw) { toast(T('errEnterPw')); return; }
-      var acc = registry().filter(function (a) {
-        return (a.memberId || '').toLowerCase() === key ||
-               (a.email || '').toLowerCase() === key ||
-               (phoneKey && normPhone(a.phone) === phoneKey);
-      })[0];
+      var candidates=registry();
+      var acc=candidates.find(function(a){return String(a.memberId).toLowerCase()===key || (a.legacyCustomerId||'').toLowerCase()===key;}) ||
+        candidates.find(function(a){return (a.email||'').toLowerCase()===key || (phoneKey && normPhone(a.phone)===phoneKey);});
       if (!acc) { toast(T('errNotFound')); return; }
       try {if (!(await matchesLocalPassword(acc,pw))) {toast(T('errWrongPw'));return;}} catch(e){toast(T('rw_failed'));return;}
       if (!w.isConnected) return;
@@ -1937,130 +1968,21 @@
     else if(isLibrary()) {params.set('from','library'); if(location.hash.indexOf('#category/')===0) params.set('category',location.hash.slice(10));}
     else if(isShopSide())params.set('from','store');
     if(ref) params.set('ref',ref);
-    return asset('registration.html')+(params.size?'?'+params:'');
+    return market.href(asset('enrolment/member.html')+(params.size?'?'+params:''));
   }
   function regText(key){return ({duplicate:['This phone or email is already registered. Please sign in.','Telefon atau e-mel ini sudah didaftarkan. Sila log masuk.','该手机或邮箱已注册，请登录原账号。'],taken:['You are already signed in.','Anda telah log masuk.','你已登录。'],go:['Go to my account','Ke akaun saya','进入个人中心'],resume:['Continue registration shopping','Teruskan pembelian pendaftaran','继续选择注册商品'],shop:['Choose registration products →','Pilih produk pendaftaran →','选择注册商品 →'],next:['Next: contact details →','Seterusnya: maklumat hubungan →','下一步：联系方式 →'],back:['← Personal details','← Maklumat peribadi','← 返回个人资料']})[key][S.lang==='cn'?2:S.lang==='bm'?1:0];}
   function registrationError(root, el, msg){var note=$('[data-reg-error]',root);if(note)note.textContent=msg; if(el){el.setAttribute('aria-invalid','true');el.focus();}if(!note)toast(msg);}
-  function registrationReturn(){
-    var p=new URLSearchParams(location.search), from=p.get('from');
-    if(from==='store-cart')return storeHref()+'#cart';
-    if(from==='store')return storeHref();
-    if(from==='cart')return asset('index.html#cart');
-    if(from==='library'){
-      var dest=new URL('e-library/',shopHomeHref()), cat=p.get('category');
-      // Folder keys are already encoded by the directory, including spaces and ampersands.
-      if(cat && cat.length<=1024 && cat.split('/').length<=5 && /^[\w!~*'().%/-]+$/.test(cat))dest.hash='category/'+cat;
-      dest.searchParams.set('lang',S.lang);
-      return dest.href;
-    }
-    return wpHomeHref();
-  }
   async function deriveLocalPassword(value,salt){var c=window.crypto, key=await c.subtle.importKey('raw',new TextEncoder().encode(value),'PBKDF2',false,['deriveBits']);var bytes=await c.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:Uint8Array.from(salt)},key,256);return Array.from(new Uint8Array(bytes)).join(',');}
   async function storeLocalPassword(acc,value){var salt=Array.from(window.crypto.getRandomValues(new Uint8Array(16)));acc.passwordCheck={salt:salt,value:await deriveLocalPassword(value,salt)};delete acc.password;}
   async function matchesLocalPassword(acc,value){return acc.passwordCheck ? (await deriveLocalPassword(value,acc.passwordCheck.salt))===acc.passwordCheck.value : acc.password===value;}
-  // Local demo only: a receipt identifies an account, but its number alone must never sign it in.
-  var RECEIPT_KEY='ek_reg_customer_receipt', REG_FLASH='ek_reg_login_flash';
+  var REG_FLASH='ek_reg_login_flash';
   function regCopy(en,bm,cn){return S.lang==='cn'?cn:S.lang==='bm'?bm:en;}
-  function readReceipt(){try{return JSON.parse(sessionStorage.getItem(RECEIPT_KEY));}catch(e){return null;}}
-  async function receiptDigest(token){var raw=await window.crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));return Array.from(new Uint8Array(raw),function(b){return b.toString(16).padStart(2,'0');}).join('');}
   function loginSuccessText(){return regCopy('Signed in successfully.','Anda berjaya log masuk.','登录成功。');}
   function goAfterSignIn(url,id){
     try{sessionStorage.setItem(REG_FLASH,JSON.stringify({id:id,until:Date.now()+60000}));}catch(e){}
     replacePage(url);
   }
   function showRegistrationFlash(){try{var f=JSON.parse(sessionStorage.getItem(REG_FLASH));if(!f)return;sessionStorage.removeItem(REG_FLASH);if(S.member&&f.id===S.member.id&&Date.now()<f.until)toast(loginSuccessText());}catch(e){}}
-  function bootRegistration(){
-    var root=$('#ekRegisterRoot'); if(!root||root.dataset.registrationReady)return;root.dataset.registrationReady='1';
-    if(sg){
-      var fromLibrary=new URLSearchParams(location.search).get('from')==='library';
-      root.innerHTML='<section class="reg-active"><h1>'+esc(regCopy('Singapore registration','Pendaftaran Singapura','新加坡注册'))+'</h1><p>'+esc(regCopy('Registration is not configured for this demo market.','Pendaftaran belum tersedia dalam pasaran demo ini.','此演示市场尚未配置注册，未创建账号。'))+'</p><a href="'+esc(market.href(fromLibrary?registrationReturn():storeHref()))+'">'+esc(fromLibrary?'e-Library':storeText('title'))+' →</a></section>';return;
-    }
-    var memberLink=$('a[data-reg-path="member"]',root),customerBox=$('#ekRegCustomer',root),lang=window.elkenRegistrationCopy;
-    // Screenshot-based local direct enrolment. No applicant data is passed in the URL.
-    if(memberLink)memberLink.href=market.href(asset('enrolment/member.html'));
-    if(memberLink && new URLSearchParams(location.search).get('type')==='member'){replacePage(memberLink.href);return;}
-    function words(){return lang[S.lang]||lang.en;}
-    function translate(){document.documentElement.lang={en:'en',cn:'zh-Hans',bm:'ms'}[S.lang];document.title=words().title+' · Elken';$$('[data-text]',document).forEach(function(n){n.textContent=words()[n.dataset.text];});}
-    translate();
-    var ls=$('#regLang');ls.value=S.lang;ls.onchange=function(){save('ek_site_lang',ls.value);location.reload();};
-    var signed=load('ek_site_member',null);
-    if(signed){var record=registry().find(function(a){return a.memberId===signed.id;});var pending=record&&record.memberType==='consumer'&&record.upgradeStatus==='selecting';root.innerHTML='<div class="reg-active"><h1>'+esc(regText('taken'))+'</h1><p>'+esc(words().existing)+'</p><a class="reg-primary" href="'+asset(record&&record.memberType==='consumer'?'shop/account/upgrade.html':'account/index.html')+'">'+esc(pending?regText('resume'):record&&record.memberType==='consumer'?T('tabUpgrade'):regText('go'))+' →</a></div>';return;}
-    function showReceipt(receipt){
-      var title=regCopy('Customer account created','Akaun Customer berjaya didaftarkan','Customer 账号创建成功');
-      document.title=title+' · Elken';
-      root.innerHTML='<section class="reg-active reg-receipt"><span class="kicker">ELKEN · CUSTOMER</span><h1 tabindex="-1"></h1><dl class="reg-number"><dt></dt><dd id="regCustomerNo"></dd></dl><p id="regCreatedNote"></p><button type="button" class="reg-primary" id="regReceiptLogin"></button><p class="err" role="alert" data-reg-error></p></section>';
-      var h=$('h1',root),btn=$('#regReceiptLogin',root),note=$('#regCreatedNote',root);h.textContent=title;h.focus();
-      $('dt',root).textContent=regCopy('Customer number','Nombor Customer','Customer 号');$('#regCustomerNo',root).textContent=receipt.id;
-      note.textContent=regCopy('Keep this number for future sign-ins.','Simpan nombor ini untuk log masuk pada masa hadapan.','请保存这个号码，以后可以用它登录。');
-      btn.textContent=regCopy('Go to sign in','Teruskan log masuk','去登录');
-      btn.onclick=async function(){
-        if(btn.disabled)return;btn.disabled=true;
-        try{
-          var digest=await receiptDigest(receipt.token),list=registry(),record=list.find(function(a){return a.memberId===receipt.id&&a.memberType==='consumer';});
-          if(load('ek_site_member',null)){location.reload();return;}
-          if(!record||!record.regLoginGrant||record.regLoginGrant.until<=Date.now()||record.regLoginGrant.digest!==digest){
-            note.textContent=regCopy('Please sign in with your Customer number and password.','Sila log masuk dengan nombor Customer dan kata laluan anda.','请用 Customer 号和密码登录。');btn.disabled=false;
-            openLogin(false,function(){sessionStorage.removeItem(RECEIPT_KEY);finishLogin(S.member.id);});return;
-          }
-          delete record.regLoginGrant;localStorage.setItem(REG_KEY,JSON.stringify(list));signIn(record);
-          try{sessionStorage.removeItem(RECEIPT_KEY);}catch(e){}finishLogin(record.memberId);
-        }catch(e){btn.disabled=false;registrationError(root,null,T('rw_failed'));}
-      };
-      function finishLogin(id){
-        goAfterSignIn(registrationReturn(),id);
-      }
-    }
-    var previous=readReceipt();
-    if(location.hash==='#customer-created'&&previous&&typeof previous.token==='string'&&typeof previous.id==='string'&&registry().some(function(a){return a.memberId===previous.id&&a.memberType==='consumer';})){showReceipt(previous);return;}
-    var busy=false, ref=checkoutReferral();
-    function value(id){return $(id,root).value.trim();}
-    var countryOpts=COUNTRIES.map(function(c){return '<option>'+esc(c)+'</option>';}).join('');
-    var addressTitle=regCopy('Home address (required)','Alamat kediaman (wajib)','家庭地址（必填）');
-    var ownLocation='<section id="regOwnLocation"><details open><summary>'+esc(addressTitle)+'</summary><div class="reg-grid"><label>'+esc(regCopy('Street address','Alamat jalan','街道地址'))+' *<input id="regOwnStreet" required autocomplete="address-line1"></label><label id="regPostLabel">'+esc(T('postcode'))+' *<input id="regOwnPost" required autocomplete="postal-code"></label><label>'+esc(T('city'))+' *<input id="regOwnCity" required autocomplete="address-level2"></label><label id="regStateLabel">'+esc(T('stateLabel'))+' *<select id="regOwnState" required autocomplete="address-level1"><option value=""></option>'+MY_STATES.map(function(s){return '<option>'+esc(s.name)+'</option>';}).join('')+'</select></label></div></details></section>';
-    customerBox.innerHTML='<div class="reg-grid"><label>'+esc(T('fullName'))+'<input id="ekRegName" autocomplete="name" required></label><label>'+esc(T('emailAddr'))+'<input id="ekRegEmail" type="email" autocomplete="email" required></label>'+renderPhoneField('ekRegPhone',T('mobilePhone'),'')+'<label>'+esc(T('countryReg'))+'<select id="ekRegCountry" required>'+countryOpts+'</select></label></div>'+ownLocation+'<div class="ek-site-legal-box"><label class="ek-site-check"><input type="checkbox" id="ekRegPdpaCheck" required autocomplete="off"><span>'+T('pdpaAgree')+'</span></label></div><button class="reg-primary" type="submit" id="ekRegGo" disabled>'+esc(words().create)+' →</button>';
-    var ownDetails=$('#regOwnLocation details',root),countryEl=$('#ekRegCountry',root),post=$('#regOwnPost',root),state=$('#regOwnState',root),consent=$('#ekRegPdpaCheck',root),submit=$('#ekRegGo',root),form=$('#regForm',root);
-    function adaptAddress(){var my=countryEl.value==='MALAYSIA',hasPost=countryEl.value!=='HONG KONG, CHINA';$('#regStateLabel',root).hidden=!my;state.disabled=!my;state.required=my;$('#regPostLabel',root).hidden=!hasPost;post.disabled=!hasPost;post.required=hasPost;post.maxLength=my?5:16;post.inputMode=my?'numeric':'text';}
-    adaptAddress();countryEl.addEventListener('change',adaptAddress);
-    function gateCreation(){submit.disabled=busy||!consent.checked;}
-    consent.checked=false;gateCreation();consent.addEventListener('change',gateCreation);
-    bindPdpaLinks(customerBox);
-    $('#regPathTips',root).textContent=words().customerNote;
-    $('#regFormHeading',root).textContent=words().customerForm;
-    $('[data-reg-path="customer"]',root).onclick=function(){$('#ekRegPw',root).focus();};
-    root.addEventListener('input',function(e){e.target.removeAttribute('aria-invalid');$('#regError',root).textContent='';});
-    $('#regSignIn',root).onclick=function(){openLogin(false,function(){goAfterSignIn(registrationReturn(),S.member.id);});};
-    form.onsubmit=function(e){e.preventDefault();if(busy||!form.isConnected)return;
-      if(!consent.checked)return error('#ekRegPdpaCheck',T('errPdpa'));
-      var name=value('#ekRegName'),email=value('#ekRegEmail').toLowerCase(),ph=readPhoneField(root,'ekRegPhone');
-      if(!name)return error('#ekRegName',T('errName'));if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return error('#ekRegEmail',T('errEmail'));if(!ph.valid)return error('#ekRegPhone',T('errPhone'));
-      var profile={name:name,email:email,phone:ph.phone,country:countryEl.value,addrLine1:value('#regOwnStreet'),postcode:post.disabled?'':post.value.trim(),city:value('#regOwnCity'),state:state.disabled?'':state.value};
-      if(!profile.addrLine1)return error('#regOwnStreet',T('errAddrLine1'));
-      if(profile.country==='MALAYSIA'&&!/^\d{5}$/.test(profile.postcode))return error('#regOwnPost',T('errPostcode'));
-      if(post.required&&!profile.postcode)return error('#regOwnPost',regCopy('Enter your postcode.','Masukkan poskod anda.','请输入邮政编码。'));
-      if(!profile.city)return error('#regOwnCity',T('errCity'));
-      if(state.required&&!profile.state)return error('#regOwnState',regCopy('Select your state.','Pilih negeri anda.','请选择州属。'));
-      commit(profile);
-    };
-    function error(sel,msg){var field=sel?$(sel,root):null;if(field&&ownDetails.contains(field))ownDetails.open=true;registrationError(root,field,msg);}
-    async function commit(profile){if(busy)return;if(load('ek_site_member',null)){location.reload();return;}var pw=$('#ekRegPw',root).value;if(pw.length<6)return error('#ekRegPw',T('errPwLen'));var dup=checkDuplicate(profile.phone,profile.email);if(dup.exists)return error(null,regText('duplicate'));
-      var inMalaysia=String(profile.country||'').toUpperCase()==='MALAYSIA';
-      var assignment=newCustomerSponsor(Object.assign({},profile,{referral:ref,useOwnAddress:inMalaysia}),registry());
-      var acc=Object.assign({},profile,{memberType:'consumer',level:'Customer',pv:0});
-      busy=true;form.setAttribute('aria-busy','true');var label=submit.textContent;consent.disabled=true;gateCreation();submit.textContent=regCopy('Creating account…','Mendaftar…','正在创建账号…');
-      try{
-        acc.sponsor=assignment.id;acc.sponsorSource=assignment.source;if(assignment.pendingRef)acc.pendingSponsorRef=assignment.pendingRef;
-        await storeLocalPassword(acc,pw);
-        var token=Array.from(window.crypto.getRandomValues(new Uint8Array(32)),function(b){return b.toString(16).padStart(2,'0');}).join('');
-        acc.regLoginGrant={digest:await receiptDigest(token),until:Date.now()+15*60*1000};
-        var list=registry();if(load('ek_site_member',null)){location.reload();return;}if(checkDuplicate(profile.phone,profile.email).exists){error(null,regText('duplicate'));return;}
-        do{acc.memberId=genMemberId('consumer');}while(list.some(function(a){return a.memberId===acc.memberId;}));
-        list.push(acc);localStorage.setItem(REG_KEY,JSON.stringify(list));
-        var receipt={id:acc.memberId,token:token};try{sessionStorage.setItem(RECEIPT_KEY,JSON.stringify(receipt));}catch(e){}
-        history.replaceState(null,'','#customer-created');showReceipt(receipt);
-      }catch(err){error(null,T('rw_failed'));}finally{busy=false;form.removeAttribute('aria-busy');consent.disabled=false;gateCreation();submit.textContent=label;}
-    }
-  }
-
   function renderStoreDetail(){
     var root=$('#ekProductRoot');if(!root)return;
     var item=prod(new URLSearchParams(location.search).get('sku')),i=S.lang==='cn'?2:S.lang==='bm'?1:0;
@@ -2091,15 +2013,36 @@
       b.style.display = canSeeBv() ? '' : 'none';
     });
     $$('.ek-site-member').forEach(function (chip) {
-      var action = chip._refreshAccount ? (S.member ? accountMenuTitle() : T('signInBtn')) : (S.member ? T('acctCenter') : T('joinSignIn'));
-      chip.title=action;chip.setAttribute('aria-label',action);
       if(chip._refreshAccount)chip._refreshAccount();
-      if(S.member && chip._refreshAccount){chip.setAttribute('aria-haspopup','menu');chip.setAttribute('aria-controls','ekHeaderAccountMenu');chip.setAttribute('aria-expanded',String(!$('#ekHeaderAccountMenu').hidden));}
-      else{chip.removeAttribute('aria-expanded');chip.removeAttribute('aria-controls');if(S.member)chip.removeAttribute('aria-haspopup');else chip.setAttribute('aria-haspopup','dialog');}
     });
   }
 
   // ---- shipping address add / edit modal ----
+  function addressLines(prefix,a){
+    var hints=['No. 11, Jalan TP 5','Taman / Apartment / Building','',''];
+    return [1,2,3,4].map(function(n){
+      var label=n===1?T('addrLine1'):T('addrLine2').replace('2',String(n));
+      var value=a['addrLine'+n]||(n===1&&prefix==='ekCoAddr'?a.address:'');
+      return '<label>'+esc(label)+'<input id="'+prefix+n+'" value="'+esc(value||'')+'" placeholder="'+hints[n-1]+'"></label>';
+    }).join('');
+  }
+  // Old address records may contain towns that are not in the postal directory.
+  // Preserve those only for the saved state, never carry them across state changes.
+  function cityPicker(state,city,initial){
+    var directory=window.ElkenPostalCities||{},saved={state:state.value,city:initial};
+    function update(value){
+      var cities=Array.isArray(directory[state.value])?directory[state.value].slice():[];
+      if(state.value==='Singapore')cities=['Singapore'];
+      if(value&&!cities.includes(value))cities.unshift(value);
+      city.replaceChildren(new Option(regCopy('Select city','Pilih bandar','请选择城市'),''));
+      cities.forEach(function(name){city.add(new Option(name,name));});
+      city.disabled=!state.value&&!value;
+      city.value=value||(cities.length===1?cities[0]:'');
+    }
+    state.addEventListener('change',function(){update(state.value===saved.state?saved.city:'');});
+    update(initial);
+    return function(value){saved={state:state.value,city:value};update(value);};
+  }
   function openAddressModal(slot) {
     if (!S.member||!ADDR_SLOTS.includes(slot)) return;
     var owner=S.member.id,acc=currentAddressAccount(),existingAddr=addressBook(acc)[slot],isShipping=shippingSlot(slot);
@@ -2108,34 +2051,38 @@
     // The registered home address is a suggestion until Permanent is explicitly saved.
     var seed=existingAddr||(slot==='Permanent'?acc:{});
     existingAddr=Object.assign({recipName:acc.name||'',recipPhone:acc.phone||''},seed);
-    var curState = existingAddr.state||'';
-    var stateOpts = MY_STATES.map(function (st) {
-      return '<option value="' + esc(st.name) + '"' + (st.name === curState ? ' selected' : '') + '>' + esc(st.name) + '</option>';
+    var country=String(existingAddr.country||(isShipping?(sg?'SINGAPORE':'MALAYSIA'):acc.country)||'MALAYSIA').toUpperCase(),isMY=country==='MALAYSIA',isSG=country==='SINGAPORE';
+    var curState = existingAddr.state||(isSG?'Singapore':'');
+    var states=isSG?['Singapore']:MY_STATES.map(function(st){return st.name;});
+    if(curState&&!states.includes(curState))states.unshift(curState);
+    var stateOpts = states.map(function (name) {
+      return '<option value="'+esc(name)+'"'+(name===curState?' selected':'')+'>'+esc(name)+'</option>';
     }).join('');
-    var country=isShipping?'MALAYSIA':String(existingAddr.country||acc.country||'MALAYSIA').toUpperCase(),isMY=country==='MALAYSIA';
     var w = modalShell(slot,
       '<p class="ek-site-co__hint">'+esc(isShipping?regCopy('Available at checkout after saving.','Boleh dipilih semasa pembayaran selepas disimpan.','保存后可在下单时选择。'):regCopy('Check this address before saving. Once saved, it cannot be edited.','Semak alamat sebelum menyimpan. Alamat tidak boleh diubah selepas disimpan.','请核对地址。首次保存后不可修改。'))+'</p>' +
       '<div class="ek-site-reg-grid">' +
         '<label>' + esc(T('recipName')) + ' *<input id="ekAddrRecip" value="' + esc(existingAddr ? (existingAddr.recipName || '') : (S.member.name || '')) + '" placeholder="' + esc(T('recipName')) + '"></label>' +
         renderPhoneField('ekAddrPhone', T('recipPhone') + ' *', existingAddr ? (existingAddr.recipPhone || '') : (S.member.phone || '')) +
       '</div>' +
-      '<label>' + esc(T('addrLine1')) + '<input id="ekAddr1" value="' + esc(existingAddr ? (existingAddr.addrLine1 || '') : '') + '" placeholder="No. 11, Jalan TP 5"></label>' +
-      '<label>' + esc(T('addrLine2')) + '<input id="ekAddr2" value="' + esc(existingAddr ? (existingAddr.addrLine2 || '') : '') + '" placeholder="Taman / Apartment / Building"></label>' +
+      addressLines('ekAddr',existingAddr) +
       '<div class="ek-site-reg-grid">' +
-        '<label>' + esc(T('postcode')) + '<input id="ekAddrPostcode" maxlength="'+(isMY?5:16)+'" inputmode="'+(isMY?'numeric':'text')+'" value="' + esc(existingAddr ? (existingAddr.postcode || '') : '') + '" placeholder="e.g. 47600"></label>' +
-        '<label>' + esc(T('city')) + '<input id="ekAddrCity" value="' + esc(existingAddr ? (existingAddr.city || '') : '') + '" placeholder="e.g. Subang Jaya"></label>' +
+        (isMY||isSG?'<label>'+esc(T('stateLabel'))+'<select id="ekAddrState"><option value="">'+esc(regCopy('Select state','Pilih negeri','请选择州属'))+'</option>'+stateOpts+'</select></label>':'<label>'+esc(regCopy('State / region (optional)','Negeri / wilayah (pilihan)','州 / 地区（选填）'))+'<input id="ekAddrState" value="'+esc(curState)+'"></label>') +
+        '<label>'+esc(T('city'))+(isMY||isSG?'<select id="ekAddrCity"></select>':'<input id="ekAddrCity" value="'+esc(existingAddr.city||'')+'">')+'</label>' +
       '</div>' +
-      (isMY?'<label>'+esc(T('stateLabel'))+'<select id="ekAddrState"><option value=""></option>'+stateOpts+'</select></label>':'<label>'+esc(regCopy('State / region (optional)','Negeri / wilayah (pilihan)','州 / 地区（选填）'))+'<input id="ekAddrState" value="'+esc(curState)+'"></label>') +
+      '<label>'+esc(T('postcode'))+'<input id="ekAddrPostcode" maxlength="'+(isMY?5:isSG?6:16)+'" inputmode="'+(isMY||isSG?'numeric':'text')+'" value="'+esc(existingAddr.postcode||'')+'"></label>' +
       '<p class="ek-site-co__hint">'+esc(T('countryReg'))+': '+esc(country)+'</p>' +
       '<button type="button" class="ek-site-modal__primary" id="ekAddrSaveBtn">' + esc(T('saveChanges')) + '</button>',
       true);
 
+    if(isMY||isSG)cityPicker($('#ekAddrState',w),$('#ekAddrCity',w),existingAddr.city||'');
     $('#ekAddrSaveBtn', w).addEventListener('click', function () {
       if(!w.isConnected||!S.member||S.member.id!==owner||(load('ek_site_member',null)||{}).id!==owner){closeModal(w);return;}
       var recipName = ($('#ekAddrRecip', w).value || '').trim();
       var phoneChk = readPhoneField(w, 'ekAddrPhone');
       var addr1 = ($('#ekAddr1', w).value || '').trim();
-      var addr2 = ($('#ekAddr2', w).value || '').trim();
+      var addr2 = $('#ekAddr2',w).value.trim();
+      var addr3 = $('#ekAddr3',w).value.trim();
+      var addr4 = $('#ekAddr4',w).value.trim();
       var postcode = ($('#ekAddrPostcode', w).value || '').trim();
       var city = ($('#ekAddrCity', w).value || '').trim();
       var state = $('#ekAddrState', w).value;
@@ -2144,14 +2091,15 @@
       if (!recipName) { toast(T('errName')); return; }
       if (!phoneChk.valid) { toast(T('errPhone')); return; }
       if (!addr1) { toast(T('errAddrLine1')); return; }
-      if (/p\.?\s*o\.?\s*box/i.test(addr1 + ' ' + addr2)) { toast(T('errPoBox')); return; }
+      if (/p\.?\s*o\.?\s*box/i.test([addr1,addr2,addr3,addr4].join(' '))) { toast(T('errPoBox')); return; }
       if (isMY&&!/^\d{5}$/.test(postcode)) { toast(T('errPostcode')); return; }
       if (!city) { toast(T('errCity')); return; }
       var list=registry(),record=list.find(function(a){return a.memberId===owner;});
       if(!record){toast(T('rw_failed'));return;}
       var latest=addressBook(record);
       if(!isShipping&&latest[slot]){closeModal(w);renderAccountPage();toast(regCopy('Address already saved.','Alamat telah disimpan.','地址已保存，不可修改。'));return;}
-      record.addressBook=Object.assign({},latest);record.addressBook[slot]={id:slot,label:slot,recipName:recipName,recipPhone:phoneChk.phone,addrLine1:addr1,addrLine2:addr2,postcode:postcode,city:city,state:state,country:country};
+      if(isSG&&!/^\d{6}$/.test(postcode)){toast(regCopy('Enter a 6-digit postcode.','Masukkan poskod 6 digit.','请输入 6 位邮编。'));return;}
+      record.addressBook=Object.assign({},latest);record.addressBook[slot]={id:slot,label:slot,recipName:recipName,recipPhone:phoneChk.phone,addrLine1:addr1,addrLine2:addr2,addrLine3:addr3,addrLine4:addr4,postcode:postcode,city:city,state:state,country:country};
       try{localStorage.setItem(REG_KEY,JSON.stringify(list));}catch(e){toast(T('rw_failed'));return;}
       S.member.addressBook=record.addressBook;saveMemberProfile();
       closeModal(w);renderAccountPage();toast(T('addrSaved'));
@@ -2188,10 +2136,42 @@
     }
     renderCheckoutPage();
   }
+  // Use the catalogue's merchandise BV (including quantity), not the retail total or referral credit.
+  var GUEST_MEMBER_MIN_BV = 30;
+  function openMemberOffer() {
+    if ($('.ek-join-offer')) return;
+    if (!drawer || !drawer.classList.contains('is-open')) openDrawer();
+    var trigger = $('.ek-site-checkout', drawer);
+    var txt = function(en,bm,cn){return esc(regCopy(en,bm,cn));};
+    var title = regCopy('Your order qualifies for membership','Pesanan anda layak untuk pendaftaran ahli','您的订单已满足会员注册条件');
+    var body = '<div class="ek-join-banner"><span>'+txt('Member registration','Pendaftaran ahli','会员注册')+'</span>' +
+      '<svg aria-hidden="true" viewBox="0 0 82 52" fill="none" stroke="currentColor" stroke-width="2.1"><g transform="rotate(-13 42 26)"><rect x="15" y="7" width="53" height="34" rx="5"/><path d="M15 17h53M25 31h15"/></g><circle cx="20" cy="38" r="10" fill="#edf5ff"/><path d="m15 38 3.5 3.5 6.5-7"/></svg></div>' +
+      '<h2 id="ekJoinTitle">'+esc(title)+'</h2><p id="ekJoinLead">'+txt('Check out now, or register as a Member to enjoy more benefits.','Teruskan pembayaran atau daftar sebagai ahli untuk menikmati lebih banyak manfaat.','您可以直接结算，也可以先注册成为会员，享受更多权益。')+'</p>' +
+      '<details class="ek-join-perks"><summary>'+txt('View member benefits','Lihat manfaat ahli','查看会员权益')+'</summary><ul><li>'+txt('Shop at member prices on eligible products.','Beli produk yang layak pada harga ahli.','购买适用商品时享受会员价。')+'</li><li>'+txt('Access the Member eShop and its member-only selection.','Akses kedai ahli dan pilihan produk eksklusif ahli.','进入会员商城，选购会员专属商品。')+'</li></ul></details>' +
+      '<div class="ek-join-actions"><button type="button" class="ek-join-checkout">'+txt('Continue to checkout','Teruskan pembayaran','直接结算')+'</button><a class="ek-join-register" href="'+esc(registrationHref(true))+'">'+txt('Register as a Member','Daftar sebagai ahli','注册成为会员')+'</a></div>';
+    var w = modalShell('', body); w.classList.add('ek-join-offer');
+    var box = $('.ek-site-modal__box',w), x = $('.ek-site-modal__x',w), direct = $('.ek-join-checkout',w), join = $('.ek-join-register',w);
+    box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true'); box.setAttribute('aria-labelledby','ekJoinTitle'); box.setAttribute('aria-describedby','ekJoinLead');
+    x.setAttribute('aria-label',regCopy('Back to cart','Kembali ke troli','返回购物车'));
+    w._loginOpener = trigger; drawer.inert = true;
+    w._onDismiss = function(){drawer.inert = !drawer.classList.contains('is-open');};
+    direct.addEventListener('click',function(){closeModal(w); proceedToCheckout();});
+    join.addEventListener('click',function(){closeModal(w);}); // normal same-tab link; keep the retail cart untouched
+    w.addEventListener('keydown',function(e){if(e.key !== 'Tab')return;
+      if(e.shiftKey && document.activeElement===x){e.preventDefault();join.focus();}
+      else if(!e.shiftKey && document.activeElement===join){e.preventDefault();x.focus();}
+    });
+    direct.focus();
+  }
   function openCheckout(mode) {
     if (!S.cart.length) { toast(T('cartEmpty')); return; }
-    if (!S.member && mode !== 'guest') { openLogin(true); return; }
-    if (!cartTotals().complete) { toast(T('priceOnReq')); return; }
+    var totals = cartTotals();
+    if (!totals.complete) { toast(T('priceOnReq')); return; }
+    if (!S.member && !sg && totals.pv >= GUEST_MEMBER_MIN_BV) { openMemberOffer(); return; }
+    if (!S.member && sg && mode !== 'guest') { openLogin(true); return; }
+    proceedToCheckout();
+  }
+  function proceedToCheckout() {
     var url = new URL(asset('checkout/index.html'), location.href);
     if (isShopSide()) url.searchParams.set('from','store');
     if (!S.member) url.searchParams.set('mode','guest');
@@ -2289,13 +2269,12 @@
       '</div>' +
       '<div id="ekCoAddrWrap">' +
         countryHtml +
-        '<label>' + esc(T('addrLine1')) + '<input id="ekCoAddr1" value="' + esc(defAddr ? (defAddr.addrLine1 || '') : (S.member ? (S.member.addrLine1 || S.member.address || '') : '')) + '" placeholder="No. 11, Jalan TP 5"></label>' +
-        '<label>' + esc(T('addrLine2')) + '<input id="ekCoAddr2" value="' + esc(defAddr ? (defAddr.addrLine2 || '') : (S.member ? (S.member.addrLine2 || '') : '')) + '" placeholder="Taman / Apartment / Building"></label>' +
+        addressLines('ekCoAddr',defAddr||S.member||{}) +
         '<div class="ek-site-reg-grid">' +
-          '<label>' + esc(T('postcode')) + '<input id="ekCoPostcode" maxlength="5" inputmode="numeric" value="' + esc(defAddr ? (defAddr.postcode || '') : (S.member ? (S.member.postcode || '') : '')) + '" placeholder="e.g. 47600"></label>' +
-          '<label>' + esc(T('city')) + '<input id="ekCoCity" value="' + esc(defAddr ? (defAddr.city || '') : (S.member ? (S.member.city || '') : '')) + '" placeholder="e.g. Subang Jaya"></label>' +
+          '<label>'+esc(T('stateLabel'))+'<select id="ekCoState">'+stateOpts+'</select></label>' +
+          '<label>'+esc(T('city'))+'<select id="ekCoCity"></select></label>' +
         '</div>' +
-        '<label>' + esc(T('stateLabel')) + '<select id="ekCoState">' + stateOpts + '</select></label>' +
+        '<label>'+esc(T('postcode'))+'<input id="ekCoPostcode" maxlength="5" inputmode="numeric" value="'+esc((defAddr||S.member||{}).postcode||'')+'" placeholder="e.g. 47600"></label>' +
         (isGuest ? '' : '<div id="ekCoZonePill" class="ek-site-region-pill"></div>') +
       '</div>' +
       '</section><aside class="co-panel ek-site-modal__body" aria-label="' + esc(T('secSummary')) + '"><div class="ek-site-sec-title">' + esc(T('secSummary')) + '</div>' +
@@ -2363,10 +2342,22 @@
     $('#ekCoState', w).addEventListener('change', refreshTotals);
     $('#ekCoPostcode', w).addEventListener('input', refreshTotals);
     $('#ekCoStockist', w).addEventListener('change', refreshStockistInfo);
-    if ($('#ekCoCoupon', w)) $('#ekCoCoupon', w).addEventListener('change', refreshTotals);
+    var couponSelect=$('#ekCoCoupon',w);
+    if(couponSelect){
+      couponSelect.addEventListener('change',refreshTotals);
+      var choice;
+      try{choice=JSON.parse(sessionStorage.getItem('ek_wallet_choice'));}catch(e){}
+      if(choice&&choice.member===S.member.id&&choice.market===market.code){
+        var intended=availCoupons.find(function(c){return c.id===choice.id;});
+        if(intended&&calcCouponDiscount(intended,t.total)>0)couponSelect.value=intended.id;
+        else if(intended)toast(T('couponMinSpend',{min:money(intended.minSpend)}));
+        try{sessionStorage.removeItem('ek_wallet_choice');}catch(e){}
+      }
+    }
     var source = $('#ekCoSavedAddr', w), countryField = $('#ekCoCountry', w);
     var stateField = $('#ekCoState', w);
-    var fields = ['ekCoRecipName','ekCoRecipPhoneCode','ekCoRecipPhone','ekCoAddr1','ekCoAddr2','ekCoPostcode','ekCoCity','ekCoState','ekCoCountry'].map(function(id){return $('#'+id,w);}).filter(Boolean);
+    var loadCity=cityPicker(stateField,$('#ekCoCity',w),(defAddr||S.member||{}).city||'');
+    var fields = ['ekCoRecipName','ekCoRecipPhoneCode','ekCoRecipPhone','ekCoAddr1','ekCoAddr2','ekCoAddr3','ekCoAddr4','ekCoPostcode','ekCoCity','ekCoState','ekCoCountry'].map(function(id){return $('#'+id,w);}).filter(Boolean);
     var savedValues = null;
     function addressValues() { return fields.map(function(el){return el.value;}); }
     function syncAddressMode() {
@@ -2398,13 +2389,15 @@
       fillPhoneField(w,'ekCoRecipPhone',picked.recipPhone || S.member.phone);
       $('#ekCoAddr1',w).value = picked.addrLine1 || '';
       $('#ekCoAddr2',w).value = picked.addrLine2 || '';
+      $('#ekCoAddr3',w).value = picked.addrLine3 || '';
+      $('#ekCoAddr4',w).value = picked.addrLine4 || '';
       $('#ekCoPostcode',w).value = picked.postcode || '';
-      $('#ekCoCity',w).value = picked.city || '';
       if (countryField) countryField.value = String(picked.country || 'MALAYSIA').toUpperCase();
       var state = picked.id ? (picked.state || '') : (MY_STATES.some(function(s){return s.name===S.member.state;}) ? S.member.state : 'W.P. Kuala Lumpur');
       stateField.innerHTML = stateOpts;
       if (!MY_STATES.some(function(s){return s.name===state;})) stateField.add(new Option(state,state));
       stateField.value = state;
+      loadCity(picked.city||'');
       savedValues = picked.id ? addressValues() : null;
       syncAddressMode(); refreshTotals();
     }
@@ -2509,17 +2502,19 @@
       var del = $('#ekCoDelivery', w).value;
       if (del === 'home_delivery' && unsupportedDestination()) { toast(deliveryAreaNote()); return; }
       var addr1 = ($('#ekCoAddr1', w).value || '').trim();
-      var addr2 = ($('#ekCoAddr2', w).value || '').trim();
+      var addr2 = $('#ekCoAddr2',w).value.trim();
+      var addr3 = $('#ekCoAddr3',w).value.trim();
+      var addr4 = $('#ekCoAddr4',w).value.trim();
       var postcode = ($('#ekCoPostcode', w).value || '').trim();
       var city = ($('#ekCoCity', w).value || '').trim();
       var state = $('#ekCoState', w).value;
       var reg = detectRegionFromAddr(state, postcode);
       var ship = calcShipping(t.total, reg, del);
-      var fullAddr = [addr1, addr2, postcode ? (postcode + ' ' + city) : city, state].filter(Boolean).join(', ');
+      var fullAddr = [addr1, addr2, addr3, addr4, postcode ? (postcode + ' ' + city) : city, state].filter(Boolean).join(', ');
 
       if (del === 'home_delivery') {
         if (!addr1) { toast(T('errAddrLine1')); return; }
-        if (/p\.?\s*o\.?\s*box/i.test(addr1 + ' ' + addr2)) { toast(T('errPoBox')); return; }
+        if (/p\.?\s*o\.?\s*box/i.test([addr1,addr2,addr3,addr4].join(' '))) { toast(T('errPoBox')); return; }
         if (!/^\d{5}$/.test(postcode)) { toast(T('errPostcode')); return; }
         if (!city) { toast(T('errCity')); return; }
       }
@@ -2559,7 +2554,7 @@
         pendingReg = {
           name: name, phone: phoneChk.phone, email: email, password: pw,
           referral: checkoutReferral(), useOwnAddress: sameRecip && del === 'home_delivery',
-          addrLine1: addr1, addrLine2: addr2, postcode: postcode, city: city, state: state,
+          addrLine1: addr1, addrLine2: addr2, addrLine3: addr3, addrLine4: addr4, postcode: postcode, city: city, state: state,
           address: fullAddr
         };
       } else {
@@ -2586,7 +2581,7 @@
         deliveryLabel: del === 'stockist_pickup' ? $('#ekCoStockist', w).options[$('#ekCoStockist', w).selectedIndex].text : (reg + ' Home Delivery (' + state + ')'),
         region: reg,
         addr: fullAddr,
-        addrParts: { addrLine1: addr1, addrLine2: addr2, postcode: postcode, city: city, state: state },
+        addrParts: { addrLine1: addr1, addrLine2: addr2, addrLine3: addr3, addrLine4: addr4, postcode: postcode, city: city, state: state },
         items: t.items,
         subtotal: t.total,
         shippingFee: ship,
@@ -2658,6 +2653,8 @@
           pendingSponsorRef: assignment.pendingRef || '',
           addrLine1: ctx.pendingReg.addrLine1,
           addrLine2: ctx.pendingReg.addrLine2,
+          addrLine3: ctx.pendingReg.addrLine3,
+          addrLine4: ctx.pendingReg.addrLine4,
           postcode: ctx.pendingReg.postcode,
           city: ctx.pendingReg.city,
           state: ctx.pendingReg.state,
@@ -2878,10 +2875,47 @@
   }
 
   // ---- Lightweight Member Account Page (/account/) ----
-  var accountTabs = ['overview','orders','profile','addresses','security','coupons','network'];
-  function accountTabFromUrl(){var key=location.hash.slice(1);return key==='upgrade'?'network':accountTabs.includes(key)?key:'overview';}
+  var accountTabs = ['overview','orders','profile','addresses','security','coupons','upgrade'];
+  function accountTabFromUrl(){var key=location.hash.slice(1);return accountTabs.includes(key)?key:'overview';}
   var acctTab = accountTabFromUrl();
-  var orderFilter={q:'',state:'all',cycle:''};
+  var orderFilter={}, ordersPerPage=10;
+  // Read-only fixtures: never put these into ordersList(), receipts or account balances.
+  function accountOrderHistory(m,account){
+    var key=(sg?'SG:':'MY:')+m.id;
+    if(!orderFilter.key||orderFilter.key!==key){
+      var demo=['ELK12345','CON90001','CON90002'].includes((account&&account.legacyCustomerId)||m.id);
+      try{var savedSamples=sessionStorage.getItem('ek_show_sample_orders:'+key);if(savedSamples!==null)demo=savedSamples==='true';}catch(e){}
+      orderFilter={key:key,q:'',state:'all',cycle:'',page:1,samples:demo};
+    }
+    var orders=ordersList().filter(function(o){return (o.market||'MY')===(sg?'SG':'MY')&&(o.memberId===m.id||o.beneficiaryId===m.id);});
+    if(orderFilter.samples&&PRODUCTS.length){
+      var states=['pending_payment','processing','shipped','completed','cancelled'];
+      var today=new Date().setHours(0,0,0,0),consumer=m.memberType==='consumer';
+      var catalog=PRODUCTS.filter(function(p){return p.image;});if(!catalog.length)catalog=PRODUCTS;
+      for(var i=0;i<60;i++){
+        var status=states[i%states.length],paid=status!=='pending_payment'&&status!=='cancelled';
+        var created=new Date(today-((i*2+1)*24-(9+i%10))*3600000).toISOString();
+        var items=[],subtotal=0,pv=0;
+        for(var j=0;j<Math.min(1+i%3,catalog.length);j++){
+          var p=catalog[(i*7+j)%catalog.length],qty=1+(i+j)%2,unit=cartUnitPrice(p,m);
+          items.push({id:p.id,name:p.name,qty:qty,image:p.image,unitPrice:unit,pv:p.pv||0});
+          subtotal+=qty*unit;pv+=qty*(p.pv||0);
+        }
+        subtotal=Math.round(subtotal*100)/100;
+        var pickup=!sg&&i%4===0&&status!=='shipped';
+        var shipping=sg||pickup?0:calcShipping(subtotal,'WM','home_delivery');
+        var amount=Math.round((subtotal+shipping)*100)/100;
+        orders.push({sample:true,orderNo:'DEMO-'+(sg?'SG':'MY')+'-'+String(1001+i),status:status,
+          createdAt:created,paidAt:paid?created:null,payCycle:paid?'PC-'+created.slice(0,7):'',
+          paymentLabel:paid?['Visa','Mastercard',sg?'PayNow':'FPX'][i%3]:'—',
+          deliveryMethod:pickup?'stockist_pickup':'home_delivery',deliveryLabel:pickup?T('stockistPickup'):T('homeDelivery'),
+          addr:pickup?STOCKISTS[0].name:sg?'Singapore':'Subang Jaya, Selangor',recipName:regCopy('Demo shopper','Pembeli demo','示例用户'),
+          items:items,subtotal:subtotal,shippingFee:shipping,totalPaid:paid?amount:0,orderAmount:amount,
+          totalPv:paid&&!consumer?pv:0,purchasedAsConsumer:consumer});
+      }
+    }
+    return orders.sort(function(a,b){return (Date.parse(b.createdAt)||0)-(Date.parse(a.createdAt)||0);});
+  }
   function changeAccountTab(key){
     if(!accountTabs.includes(key))return;
     if(key!==acctTab || location.hash!=='#'+key)history.pushState(null,'','#'+key);
@@ -2890,11 +2924,13 @@
   function orderState(o){
     var raw=String(o.status||'').toLowerCase();
     if(['paid','complete','completed','delivered'].includes(raw))return 'done';
-    if(['pending','processing','pending_payment','awaiting_payment'].includes(raw))return 'pending';
+    if(['pending','pending_payment','awaiting_payment'].includes(raw))return 'pending';
+    if(['processing','packing'].includes(raw))return 'processing';
+    if(['shipped','in_transit'].includes(raw))return 'shipped';
     if(['cancelled','canceled','abandoned','closed'].includes(raw))return 'cancelled';
     return 'other';
   }
-  function stateName(k){return {all:regCopy('All','Semua','全部'),done:regCopy('Completed','Selesai','已完成'),pending:regCopy('Pending','Dalam proses','待处理'),cancelled:regCopy('Cancelled','Dibatalkan','已取消'),other:regCopy('Unspecified','Tidak dinyatakan','未标注')}[k];}
+  function stateName(k){return {all:regCopy('All','Semua','全部'),done:regCopy('Completed','Selesai','已完成'),pending:regCopy('Awaiting payment','Menunggu bayaran','待付款'),processing:regCopy('Processing','Dalam proses','处理中'),shipped:regCopy('Shipped','Dihantar','已发货'),cancelled:regCopy('Cancelled','Dibatalkan','已取消'),other:regCopy('Unspecified','Tidak dinyatakan','未标注')}[k];}
   function orderCycle(o){
     if(o.payCycle)return String(o.payCycle);
     // Demo orders have no external settlement calendar. Only simulated payments use their local payment month.
@@ -2904,19 +2940,68 @@
     var empty=recent?regCopy('No recent orders','Tiada pesanan terkini','暂无最近订单'):regCopy('No matching orders','Tiada pesanan sepadan','没有符合条件的订单');
     return '<div class="ua-order-list">'+list.map(function(o){
       var items=Array.isArray(o.items)?o.items:[],first=items[0]||{},p=prod(first.id)||{},photo=first.image||p.image||'',state=orderState(o),cycle=orderCycle(o),count=items.reduce(function(n,it){return n+(Number(it.qty)||0);},0);
-      var search=[o.orderNo].concat(items.map(function(it){return (it.name||'')+' '+(it.id||'');})).join(' ').toLowerCase();
-      return '<article class="ua-order" data-search="'+esc(search)+'" data-state="'+state+'" data-cycle="'+esc(cycle)+'"><div class="ua-order-lead">'+(photo?'<img loading="lazy" src="'+esc(asset(photo))+'" alt="">':'<span class="ua-no-img" aria-hidden="true">'+ICON.bag+'</span>')+'<div><b>'+esc(o.orderNo)+'</b><span>'+esc(first.name||T('orderItems'))+'</span><small>'+esc([cycle,first.id].filter(Boolean).join(' · '))+'</small></div></div><div class="ua-order-value"><strong>'+esc(money(o.totalPaid))+'</strong><small>'+esc(count?'× '+count:'')+(member&&!o.purchasedAsConsumer&&o.totalPv!=null?' · '+esc(Number(o.totalPv).toFixed(2))+' BV':'')+'</small></div><div class="ua-order-end"><span class="ua-state ua-state-'+state+'">'+esc(stateName(state))+'</span><button type="button" class="ua-link" data-order-detail="'+esc(o.orderNo)+'">'+esc(T('viewDetail'))+' ›</button>'+(!recent&&state==='done'?'<button type="button" class="ua-link" data-order-invoice="'+esc(o.orderNo)+'">'+esc(T('downloadInvoice'))+'</button>':'')+'</div></article>';
+      var date=o.createdAt?String(o.createdAt).slice(0,10):'';
+      var credited=member&&!o.purchasedAsConsumer&&o.totalPv!=null&&state!=='cancelled'&&state!=='pending';
+      return '<article class="ua-order" data-state="'+state+'" data-cycle="'+esc(cycle)+'"><div class="ua-order-lead">'+
+        (photo?'<img loading="lazy" src="'+esc(asset(photo))+'" alt="">':'<span class="ua-no-img" aria-hidden="true">'+ICON.bag+'</span>')+
+        '<div><b>'+esc(o.orderNo)+'</b><span>'+esc(first.name||T('orderItems'))+'</span><small>'+esc([date,cycle,first.id].filter(Boolean).join(' · '))+'</small></div></div>'+
+        '<div class="ua-order-value"><strong>'+esc(money(o.orderAmount!=null?o.orderAmount:o.totalPaid))+'</strong><small>'+esc(count?'× '+count:'')+(credited?' · '+esc(Number(o.totalPv).toFixed(2))+' BV':'')+'</small></div>'+
+        '<div class="ua-order-end"><span class="ua-state ua-state-'+state+'">'+esc(stateName(state))+'</span><button type="button" class="ua-link" data-order-detail="'+esc(o.orderNo)+'">'+esc(T('viewDetail'))+' ›</button>'+
+        (!recent&&!o.sample&&state==='done'?'<button type="button" class="ua-link" data-order-invoice="'+esc(o.orderNo)+'">'+esc(T('downloadInvoice'))+'</button>':'')+'</div></article>';
     }).join('')+'<p class="ua-empty" role="status"'+(list.length?' hidden':'')+'>'+esc(empty)+'</p></div>';
   }
   function accountOrderTools(orders){
     var cycles=Array.from(new Set(orders.map(orderCycle).filter(Boolean))).sort().reverse();if(!cycles.includes(orderFilter.cycle))orderFilter.cycle='';
     var hint=regCopy('Search order number or product','Cari nombor pesanan atau produk','搜索订单号或商品');
-    return '<div class="ua-order-tools"><div class="ua-states">'+['all','done','pending','cancelled'].map(function(k){return '<button type="button" data-order-state="'+k+'" aria-pressed="'+(k===orderFilter.state)+'">'+esc(stateName(k))+'</button>';}).join('')+'</div><div class="ua-search-line"><label>'+esc(regCopy('Search','Cari','搜索'))+'<input id="uaOrderSearch" type="search" placeholder="'+esc(hint)+'" value="'+esc(orderFilter.q)+'"></label><label>Pay Cycle<select id="uaOrderCycle"><option value="">ALL PC</option>'+cycles.map(function(c){return '<option'+(c===orderFilter.cycle?' selected':'')+'>'+esc(c)+'</option>';}).join('')+'</select></label></div></div>';
+    var states=['all','pending','processing','shipped','done','cancelled'];
+    if(orders.some(function(o){return orderState(o)==='other';}))states.push('other');
+    if(!states.includes(orderFilter.state))orderFilter.state='all';
+    return '<div class="ua-order-tools"><div class="ua-states">'+states.map(function(k){
+      return '<button type="button" data-order-state="'+k+'" aria-pressed="'+(k===orderFilter.state)+'">'+esc(stateName(k))+' <small></small></button>';
+    }).join('')+'</div><div class="ua-search-line"><label>'+esc(regCopy('Search','Cari','搜索'))+'<input id="uaOrderSearch" type="search" placeholder="'+esc(hint)+'" value="'+esc(orderFilter.q)+'"></label><label>'+esc(regCopy('Pay cycle','Kitaran bayaran','支付周期'))+'<select id="uaOrderCycle"><option value="">'+esc(stateName('all'))+'</option>'+cycles.map(function(c){return '<option'+(c===orderFilter.cycle?' selected':'')+'>'+esc(c)+'</option>';}).join('')+'</select></label></div>'+
+      '<label class="ua-demo-toggle"><input type="checkbox" id="uaSamples"'+(orderFilter.samples?' checked':'')+'> '+esc(regCopy('Show demo orders','Tunjuk pesanan demo','显示示例订单'))+'</label></div>'+
+      '<div id="uaResults" tabindex="-1"></div><div class="ua-order-pages"><output aria-live="polite"></output><button type="button" data-page="-1">‹ '+esc(regCopy('Previous','Sebelumnya','上一页'))+'</button><span></span><button type="button" data-page="1">'+esc(regCopy('Next','Seterusnya','下一页'))+' ›</button></div>';
   }
-  function bindAccountOrderTools(root){
-    var input=$('#uaOrderSearch',root),cycle=$('#uaOrderCycle',root);if(!input)return;
-    function apply(){var visible=0;$$('.ua-order',root).forEach(function(r){r.hidden=!!((orderFilter.state!=='all'&&r.dataset.state!==orderFilter.state)||(orderFilter.cycle&&r.dataset.cycle!==orderFilter.cycle)||!r.dataset.search.includes(orderFilter.q.trim().toLowerCase()));if(!r.hidden)visible++;});$('.ua-empty',root).hidden=visible>0;}
-    input.oninput=function(){orderFilter.q=this.value;apply();};cycle.onchange=function(){orderFilter.cycle=this.value;apply();};$$('[data-order-state]',root).forEach(function(b){b.onclick=function(){orderFilter.state=this.dataset.orderState;$$('[data-order-state]',root).forEach(function(btn){btn.setAttribute('aria-pressed',String(btn===b));});apply();};});apply();
+  function bindAccountOrderTools(root,orders,member,bindActions){
+    var input=$('#uaOrderSearch',root),cycle=$('#uaOrderCycle',root);
+    if(!input){bindActions(root);return;}
+    var states=$$('[data-order-state]',root),results=$('#uaResults',root),pages=$('.ua-order-pages',root);
+    var entries=orders.map(function(o){
+      var items=Array.isArray(o.items)?o.items:[];
+      return {order:o,state:orderState(o),cycle:orderCycle(o),search:[o.orderNo].concat(items.map(function(it){return (it.name||'')+' '+(it.id||'');})).join(' ').toLowerCase()};
+    });
+    function apply(page){
+      var q=orderFilter.q.trim().toLowerCase();
+      var found=entries.filter(function(x){return (!orderFilter.cycle||x.cycle===orderFilter.cycle)&&x.search.includes(q);});
+      states.forEach(function(b){
+        var k=b.dataset.orderState;
+        b.setAttribute('aria-pressed',String(k===orderFilter.state));
+        $('small',b).textContent=k==='all'?found.length:found.filter(function(x){return x.state===k;}).length;
+      });
+      if(orderFilter.state!=='all')found=found.filter(function(x){return x.state===orderFilter.state;});
+      var last=Math.max(1,Math.ceil(found.length/ordersPerPage));
+      orderFilter.page=Math.max(1,Math.min(page,last));
+      var start=(orderFilter.page-1)*ordersPerPage,end=Math.min(start+ordersPerPage,found.length);
+      results.innerHTML=renderAccountOrders(found.slice(start,end).map(function(x){return x.order;}),member,false);
+      bindActions(results);
+      pages.hidden=last===1;
+      $('output',pages).textContent=(start+1)+'–'+end+' / '+found.length;
+      $('span',pages).textContent=orderFilter.page+' / '+last;
+      $('[data-page="-1"]',pages).disabled=orderFilter.page===1;
+      $('[data-page="1"]',pages).disabled=orderFilter.page===last;
+    }
+    input.oninput=function(){orderFilter.q=this.value;apply(1);};
+    cycle.onchange=function(){orderFilter.cycle=this.value;apply(1);};
+    states.forEach(function(b){b.onclick=function(){orderFilter.state=b.dataset.orderState;apply(1);};});
+    $('#uaSamples',root).onchange=function(){
+      orderFilter.samples=this.checked;orderFilter.page=1;orderFilter.cycle='';
+      try{sessionStorage.setItem('ek_show_sample_orders:'+orderFilter.key,String(this.checked));}catch(e){}
+      renderAccountPage();$('#uaSamples',root).focus({preventScroll:true});
+    };
+    $$('[data-page]',pages).forEach(function(b){b.onclick=function(){
+      apply(orderFilter.page+Number(b.dataset.page));results.focus({preventScroll:true});results.scrollIntoView({block:'start'});
+    };});
+    apply(orderFilter.page);
   }
   var couponFilter = 'all', couponFamily = 'regular';
   // Local prototype reward catalogue. PRP is independent of BV and cash.
@@ -2949,7 +3034,7 @@
           couponList.unshift({id:'CPN-PRP-'+serial,code:'PRP'+o.value+'-'+serial,title:'RM '+o.value+' PRP Voucher',family:'prp',type:'fixed',value:o.value,minSpend:o.minSpend,status:'available',expiry:day,prpCost:o.cost,redeemedAt:stamp.toISOString()});a.prpBalance=balance-o.cost;
           // One registry write commits the debit and voucher together; never report an unsaved redemption.
           try {localStorage.setItem(REG_KEY,JSON.stringify(list));}catch(e){busy=false;draw(T('rw_failed'));return;}
-          S.member.prpBalance=a.prpBalance;S.member.coupons=couponList;save('ek_site_member',S.member);acctTab='coupons';couponFamily='prp';couponFilter='available';closeModal(w);renderAccountPage();var active=$('[data-family="prp"]');if(active)active.focus();toast(T('rw_done'));
+          S.member.prpBalance=a.prpBalance;S.member.coupons=couponList;save('ek_site_member',S.member);couponFamily='prp';couponFilter='available';closeModal(w);changeAccountTab('coupons');var active=$('[data-family="prp"]');if(active)active.focus();toast(T('rw_done'));
         }
         if(navigator.locks && navigator.locks.request){navigator.locks.request('elken-prp-wallet',commit).catch(function(){busy=false;if(w.isConnected)draw(T('rw_failed'));});}else commit();
       };
@@ -3008,16 +3093,16 @@
     }
     return session;
   }
-  function invitationCard(refUrl){
-    var txt=function(en,bm,cn){return esc(regCopy(en,bm,cn));};
-    return '<section class="ek-invite" aria-labelledby="ekInviteTitle"><div class="ek-invite__billboard">'+
-      '<div class="ek-invite__copy"><h3 id="ekInviteTitle">'+txt('Invite friends.','Jemput rakan.','邀请好友')+'<br>'+txt('Earn referral BV.','Kumpul BV rujukan.','赚取直推 BV')+'</h3>'+
-      '<div class="ek-invite__rate"><b>30%</b><span>'+txt('Direct referral BV','BV rujukan langsung','直推 BV 比例')+'</span></div>'+
-      '<p>'+txt('Earn BV on the retail value of your referrals’ paid purchases.','Kumpul BV daripada nilai runcit pembelian berbayar rakan yang anda rujuk.','好友通过你的专属链接加入后，其已支付商品的零售总额按 30% 计入直推 BV。')+'</p>'+
-      '<div class="ek-invite__action"><button type="button" class="ek-invite__cta" id="ekInviteNow" aria-expanded="false" aria-controls="ekInviteShare"><span aria-hidden="true">✦</span> '+txt('Invite now','Jemput sekarang','立即邀请')+'</button><small>✓ '+txt('Personal referral link','Pautan rujukan peribadi','专属邀请链接')+'</small></div></div>'+
-      '<img class="ek-invite__art" src="'+esc(asset('shop-assets/invite-robot.svg'))+'" alt="" aria-hidden="true"></div>'+
-      '<div class="ek-invite__share" id="ekInviteShare" hidden><label for="ekRefLinkInput">'+txt('Your invitation link','Pautan jemputan anda','你的专属邀请链接')+'</label>'+
-      '<div class="ek-acct-refbox"><input id="ekRefLinkInput" readonly dir="ltr" value="'+esc(refUrl)+'"><button type="button" class="ek-site-btn-sm" id="ekCopyRefBtn">'+esc(T('copyLink'))+'</button></div><small role="status" id="ekInviteFeedback"></small></div></section>';
+  function couponDetails(c,value,terms){
+    var rows=[
+      [regCopy('Type','Jenis','券种'),T(c.family==='prp'?'rw_prp':'rw_regular')],
+      [regCopy('Discount','Diskaun','优惠金额'),value],
+      [regCopy('Terms','Syarat','使用条件'),terms]
+    ];
+    if(c.usedAt)rows.push([regCopy('Used on','Tarikh digunakan','使用日期'),String(c.usedAt).slice(0,10)]);
+    if(c.usedOrderNo)rows.push([T('orderNo'),c.usedOrderNo]);
+    if(couponState(c)==='available')rows.push([regCopy('How to use','Cara guna','使用方式'),regCopy('One voucher per order. Shipping is excluded.','Satu baucar setiap pesanan. Kos penghantaran tidak dikira.','每单限用一张，运费不计入使用门槛。')]);
+    return '<details class="ua-coupon-detail"><summary>'+esc(regCopy('Voucher details','Butiran baucar','优惠券详情'))+'</summary><dl>'+rows.map(function(row){return '<div><dt>'+esc(row[0])+'</dt><dd>'+esc(row[1])+'</dd></div>';}).join('')+'</dl></details>';
   }
   function renderAccountPage() {
     var root = $('#ekAccountRoot');
@@ -3044,30 +3129,38 @@
     var badge = isConsumer
       ? '<span class="ek-site-badge ek-site-badge--consumer">Customer</span>'
       : '<span class="ek-site-badge ek-site-badge--distributor">' + (upgraded ? esc(regCopy('Member · Upgrade complete','Ahli · Naik taraf selesai','会员 · 已升级')) : 'Distributor · '+esc(m.level || 'Silver')) + '</span>';
-    var myOrders = ordersList().filter(function (o) { return (o.market||'MY')===(sg?'SG':'MY') && (o.memberId === m.id || o.beneficiaryId === m.id); });
-    var downlines = registry().filter(function (a) { return (a.sponsor || '') === m.id; });
-    var refUrl = market.href(location.origin + ROOT + '?ref=' + encodeURIComponent(m.id));
-
-    var titles={overview:regCopy('Account overview','Ringkasan akaun','账户总览'),orders:regCopy('My orders','Pesanan saya','我的订单'),profile:regCopy('Personal profile','Profil peribadi','个人资料'),addresses:T('tabAddresses'),security:regCopy('Account security','Keselamatan akaun','账户安全'),coupons:T('tabCoupons',{n:availCoupons.length}),network:T(isConsumer?'tabUpgrade':'tabNetwork')};
-    var eyebrows={overview:'MY ACCOUNT',orders:'MY ORDERS',profile:'MY PROFILE',addresses:'ADDRESS BOOK',security:'ACCOUNT SECURITY',coupons:'MY WALLET',network:isConsumer?'MEMBERSHIP':'MY NETWORK'};
+    function visibleTab(key){return key==='upgrade'?isConsumer&&!sg:key!=='coupons'||!sg;}
+    if(!visibleTab(acctTab)||location.hash==='#network'){
+      acctTab='overview';history.replaceState(history.state,'','#overview');
+    }
+    var myOrders = ['overview','orders'].includes(acctTab)?accountOrderHistory(m,regM):[];
+    var titles={overview:regCopy('Account overview','Ringkasan akaun','账户总览'),orders:regCopy('My orders','Pesanan saya','我的订单'),profile:regCopy('Personal profile','Profil peribadi','个人资料'),addresses:T('tabAddresses'),security:regCopy('Account security','Keselamatan akaun','账户安全'),coupons:T('tabCoupons',{n:availCoupons.length}),upgrade:T('tabUpgrade')};
+    var eyebrows={overview:'MY ACCOUNT',orders:'MY ORDERS',profile:'MY PROFILE',addresses:'ADDRESS BOOK',security:'ACCOUNT SECURITY',coupons:'MY WALLET',upgrade:'MEMBERSHIP'};
     function tabButton(key,cls){return '<button type="button" data-acct-tab="'+key+'" class="'+cls+(key===acctTab?' is-on':'')+'"'+(key===acctTab?' aria-current="page"':'')+'>'+esc(titles[key])+'</button>';}
-    var idLine=regCopy(isConsumer?'Customer number':'Member number',isConsumer?'Nombor Customer':'Nombor ahli',isConsumer?'客户编号':'会员编号')+' · •••• '+String(m.id).slice(-4);
+    var idLine=regCopy(isConsumer?'Customer number':'Member number',isConsumer?'Nombor Customer':'Nombor ahli',isConsumer?'客户编号':'会员编号')+' · '+String(m.id);
     var identity='<div class="ua-identity"><span class="ua-avatar" aria-hidden="true">'+esc(initials)+'</span><div><div class="ua-name">'+esc(m.name)+' '+badge+'</div><small>'+esc(idLine)+'</small></div></div>';
-    // Keep the original Customer upgrade card and its local upgrade flow separate from direct Member enrolment.
+    // This invitation is for an existing Customer. Never route it to direct Member enrolment.
     function upgradeCard(){
       var href=market.href(asset('shop/account/upgrade.html'));
-      return '<section class="ek-acct-callout" aria-labelledby="ekUpgradeCardTitle"><div><h3 id="ekUpgradeCardTitle">'+esc(T('tabUpgrade'))+'</h3><p>'+esc(T('upgLead',{id:m.id}))+'</p></div><a class="ek-site-btn-sm" id="ekGoUpgrade" href="'+esc(href)+'">'+esc(T('upgradeNow'))+'</a></section>';
+      var t=function(en,bm,cn){return esc(regCopy(en,bm,cn));};
+      var benefits=[
+        ['<path d="M3 5h8l9 9-7 7-10-10z"/><circle cx="7.5" cy="8.5" r="1"/>',t('Member pricing','Harga ahli','会员价'),t('Pay the member price on eligible items.','Nikmati harga ahli untuk produk yang layak.','购买适用商品时，享受会员价。')],
+        ['<path d="m4 7 8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4m-8 4v10M8 5l8 4"/>',t('Member-only products','Produk khas ahli','会员专属商品'),t('Browse the member-only selection in the eShop.','Terokai pilihan produk khas ahli di eShop.','进入会员商城，选购会员专属商品。')],
+        ['<circle cx="16.5" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="16.5" cy="19" r="2.5"/><path d="m8 10.5 6.4-4M8 13.5l6.4 4"/>',t('Referral benefits','Manfaat rujukan','好友推荐权益'),t('Invite friends with your link and earn referral BV on their paid orders.','Jemput rakan melalui pautan anda dan kumpul BV rujukan daripada pesanan berbayar mereka.','通过专属链接邀请好友，按好友的已支付订单累计直推 BV。')]
+      ];
+      return '<section class="ek-acct-callout ua-up-invite" aria-labelledby="ekUpgradeCardTitle"><header class="ua-up-head">'+identity+'<div><p class="ua-up-eyebrow"><span aria-hidden="true"></span>'+t('A personal invitation','Jemputan khas','专属邀请函')+'</p><h3 id="ekUpgradeCardTitle">'+t('An invitation to ELKEN membership','Jemputan menjadi ahli ELKEN','诚邀您成为 ELKEN 会员')+'</h3><p class="ua-up-sub">'+t('Keep your customer number and order history when you upgrade.','Nombor pelanggan dan sejarah pesanan anda kekal selepas naik taraf.','升级后沿用您的客户编号，历史订单也会保留。')+'</p></div><img class="ua-up-art" alt="" aria-hidden="true" width="176" height="118" src="'+esc(asset('shop-assets/membership-invitation.svg'))+'"></header>'+
+        '<ul class="ua-up-benefits">'+benefits.map(function(b){return '<li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+b[0]+'</svg><div><strong>'+b[1]+'</strong><p>'+b[2]+'</p></div></li>';}).join('')+'</ul>'+
+        '<footer class="ua-up-foot"><a class="ua-up-cta" id="ekGoUpgrade" href="'+esc(href)+'">'+esc(T('upgradeNow'))+'<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h11m-4.5-5L14.5 9l-5 5"/></svg></a><small>'+t('Membership starts after payment for at least 30 BV of enrolment products.','Keahlian aktif selepas bayaran bagi produk pendaftaran berjumlah sekurang-kurangnya 30 BV.','注册商品合计满 30 BV，支付成功后升级生效。')+'</small></footer></section>';
     }
     var tabHtml = '';
     if (acctTab === 'overview') {
-      var callout = sg?'':isConsumer?upgradeCard():invitationCard(refUrl);
+      var callout = isConsumer&&!sg?upgradeCard():'';
       var quick=['profile','addresses','security'].map(function(k){return tabButton(k,'ua-quick');}).join('');
-      var extras=sg?'':'<div class="ua-extras">'+tabButton('coupons','ua-quick')+tabButton('network','ua-quick')+'<div class="ua-prp"><span>'+esc(T('rw_balance'))+' · <b data-prp-balance>'+prpPoints(regM||m).toLocaleString()+' PRP</b></span><button class="ua-link" type="button" data-prp-open>'+esc(T('rw_redeem'))+' ›</button></div></div>';
-      tabHtml='<section class="ua-member-card">'+identity+'<span class="ua-card-imprint" aria-hidden="true">ELKEN</span></section>'+(isConsumer?callout:'')+
-        '<div class="ua-overview-grid"><section class="ua-panel"><div class="ua-section-head"><h2>'+esc(regCopy('Recent orders','Pesanan terkini','最近订单'))+'</h2><button type="button" class="ua-link" data-acct-tab="orders">'+esc(regCopy('All orders','Semua pesanan','全部订单'))+' ›</button></div>'+renderAccountOrders(myOrders.slice(0,2),!isConsumer,true)+'</section><section class="ua-panel"><h2>'+esc(regCopy('Account settings','Tetapan akaun','账户管理'))+'</h2>'+quick+'</section></div>'+extras+(isConsumer?'':callout)+
-        '<div class="ua-utility"><button type="button" class="ua-link" id="ekAcctShopBtn">'+esc(T('shopProducts'))+'</button><button type="button" class="ua-link" id="ekAcctOutBtn">'+esc(T('signOut'))+'</button></div>';
+      var extras=sg?'':'<div class="ua-extras">'+tabButton('coupons','ua-quick')+(isConsumer?tabButton('upgrade','ua-quick'):'')+'<div class="ua-prp"><span>'+esc(T('rw_balance'))+' · <b data-prp-balance>'+prpPoints(regM||m).toLocaleString()+' PRP</b></span><button class="ua-link" type="button" data-prp-open>'+esc(T('rw_redeem'))+' ›</button></div></div>';
+      tabHtml=(isConsumer&&!sg?callout:'<section class="ua-member-card">'+identity+'<span class="ua-card-imprint" aria-hidden="true">ELKEN</span></section>')+
+        '<div class="ua-overview-grid"><section class="ua-panel"><div class="ua-section-head"><h2>'+esc(regCopy('Recent orders','Pesanan terkini','最近订单'))+'</h2><button type="button" class="ua-link" data-acct-tab="orders">'+esc(regCopy('All orders','Semua pesanan','全部订单'))+' ›</button></div>'+renderAccountOrders(myOrders.slice(0,2),!isConsumer,true)+'</section><section class="ua-panel"><h2>'+esc(regCopy('Account settings','Tetapan akaun','账户管理'))+'</h2>'+quick+'</section></div>'+extras;
     } else if (acctTab === 'orders') {
-      tabHtml='<section class="ua-panel">'+accountOrderTools(myOrders)+renderAccountOrders(myOrders,!isConsumer,false)+'</section>';
+      tabHtml='<section class="ua-panel">'+accountOrderTools(myOrders)+'</section>';
     } else if (acctTab === 'coupons') {
       var filteredCoupons = myCoupons.filter(function (c) {
         if ((c.family==='prp'?'prp':'regular')!==couponFamily) return false;
@@ -3094,11 +3187,11 @@
               '<div class="ek-coupon-val"><strong>' + esc(valStr) + '</strong><span>' + esc(subStr) + '</span></div>' +
               '<div class="ek-coupon-info">' +
                 '<div class="ek-coupon-top"><b>' + esc(prpName(c)) + '</b><span class="ek-coupon-badge is-' + esc(st) + '">' + esc(stLabel) + '</span></div>' +
-                '<div class="ek-coupon-meta"><span>' + esc(T('couponExpiry', { date: c.expiry || '2026-12-31' })) + '</span><span class="ek-coupon-code">' + esc(c.code) + '</span></div>' +
+                '<div class="ek-coupon-meta"><span>' + esc(c.expiry?T('couponExpiry',{date:c.expiry}):regCopy('No expiry','Tiada tarikh luput','长期有效')) + '</span><span class="ek-coupon-code">' + esc(c.code) + '</span></div>' +
               '</div>' +
-              '<div class="ek-coupon-actions">' +
+              '<div class="ek-coupon-actions">' + couponDetails(c,valStr,subStr) +
                 (st === 'available'
-                  ? '<button type="button" class="ek-site-btn-sm" data-coupon-use="' + esc(c.code) + '">' + esc(T('couponUseNow')) + '</button>'
+                  ? '<button type="button" class="ek-site-btn-sm" data-coupon-use="' + esc(c.id) + '">' + esc(T('couponUseNow')) + '</button>'
                   : '') +
               '</div>' +
             '</div>';
@@ -3106,7 +3199,8 @@
         : '<div class="ek-rw-empty">' + esc(T(couponFamily==='prp' && !myCoupons.some(function(c){return c.family==='prp';})?'rw_prpEmpty':'couponEmpty')) + '</div>';
       var families=['regular','prp'].map(function(k){var n=myCoupons.filter(function(c){return (c.family==='prp'?'prp':'regular')===k && couponState(c)==='available';}).length;return '<button type="button" data-family="'+k+'" aria-pressed="'+(k===couponFamily)+'"><span>'+esc(T('rw_'+k))+'</span><b>'+n+'</b></button>';}).join('');
       tabHtml = '<div class="ek-wallet"><div class="ek-wallet-head"><h2>' + esc(T('rw_wallet')) + '</h2><p>'+esc(T('rw_walletHint'))+'</p></div><div class="ek-wallet-types">'+families+'</div>' +
-        '<div class="ek-coupon-filters">' + filterTabs + '</div>' +
+        (couponFamily==='prp'?'<div class="ek-wallet-prp"><span>'+esc(T('rw_balance'))+' · <b>'+prpPoints(regM||m).toLocaleString()+' PRP</b></span><button type="button" data-prp-open>'+esc(T('rw_redeem'))+' ›</button></div>':'')+
+        '<div class="ua-wallet-filter-row"><div class="ek-coupon-filters">' + filterTabs + '</div></div>' +
         couponCards + '</div>';
     } else if (acctTab === 'profile') {
       var registered=(regM&&regM.country)||m.country||'';
@@ -3114,7 +3208,7 @@
       tabHtml='<section class="ua-panel ua-profile">'+identity+'<h2>'+esc(regCopy('Basic details','Maklumat asas','基本资料'))+'</h2><div class="ek-acct-grid2">'+
         '<label>'+esc(T('fullName'))+'<input id="ekProfName" autocomplete="name" value="'+esc(m.name)+'"></label><div class="ua-static"><span>'+esc(regCopy('Registered country / region','Negara / wilayah pendaftaran','注册国家 / 地区'))+'</span><div id="ekProfCountry"><b>'+esc(countryNames[registered.toUpperCase()]||registered||'—')+'</b><small>'+esc(regCopy('Read only','Baca sahaja','不可修改'))+'</small></div></div></div>'+
         '<h2>'+esc(regCopy('Contact details','Maklumat hubungan','联系方式'))+'</h2><div class="ek-acct-grid2">'+renderPhoneField('ekProfPhone',T('mobilePhone'),m.phone||'')+'<label>'+esc(T('emailAddr'))+'<input id="ekProfEmail" type="email" autocomplete="email" value="'+esc(m.email||'')+'"></label></div>'+
-        '<div class="ua-form-foot"><button type="button" class="ua-link" data-acct-tab="addresses">'+esc(regCopy('Manage address book','Urus buku alamat','管理地址簿'))+' ›</button><button type="button" class="ek-site-btn-sm" id="ekSaveProfile">'+esc(T('saveChanges'))+'</button></div></section>';
+        '<div class="ua-form-foot"><button type="button" class="ek-site-btn-sm" id="ekSaveProfile">'+esc(T('saveChanges'))+'</button></div></section>';
     } else if (acctTab === 'addresses') {
       tabHtml=addressCards(regM||m);
     } else if (acctTab === 'security') {
@@ -3126,50 +3220,24 @@
           '<label>' + esc(T('confirmPw')) + '<input id="ekConfirmPw" type="password" autocomplete="new-password" placeholder="' + esc(T('pwMin')) + '"></label>' +
           '<button type="button" class="ek-site-btn-sm" id="ekSavePwBtn">' + esc(T('changePwBtn')) + '</button>' +
         '</div>';
-    } else if (acctTab === 'network') {
-      if (isConsumer) {
-        tabHtml = upgradeCard();
-      } else {
-        var credits=directRetailCredits(downlines,ordersList());
-        var dlHtml = downlines.length
-          ? '<table class="ek-acct-table"><thead><tr><th>Member ID</th><th>Name</th><th>Role</th><th>'+esc(regCopy('Direct referral BV','BV rujukan langsung','直推 BV'))+'</th></tr></thead><tbody>' +
-              downlines.map(function (d) {
-                return '<tr><td><b>' + esc(d.memberId) + '</b></td><td>' + esc(d.name) + '</td><td>' + esc(!d.memberType || d.memberType === 'consumer' ? 'Customer' : d.memberType) + '</td><td>' + esc(formatDirectCredit(credits.get(d.memberId))) + '</td></tr>';
-              }).join('') + '</tbody></table>'
-          : '<p style="font-size:13px;color:#64748B">No referred Customers or Members yet.</p>';
-        tabHtml = '<h2>' + esc(T('tabNetwork')) + '</h2>' +
-          invitationCard(refUrl) +
-          '<div class="ek-site-sec-title">Direct Referred Accounts (' + downlines.length + ')</div><p class="ek-site-co__hint">'+esc(regCopy('Direct referral BV = 30% of the retail value of paid items (unit retail price × quantity).','BV rujukan langsung = 30% daripada nilai runcit barangan yang dibayar (harga runcit seunit × kuantiti).','直推 BV = 已支付商品的零售价 × 数量 × 30%，多款商品合计。'))+'</p>' + dlHtml;
-      }
+    } else if (acctTab === 'upgrade') {
+      tabHtml = upgradeCard();
     }
-
-    if (sg && (acctTab==='network'||acctTab==='coupons')) tabHtml='<p class="ua-panel">'+esc(regCopy('This programme has not been configured for Singapore.','Program ini belum tersedia di Singapura.','此计划暂未在新加坡演示市场配置。'))+'</p>';
     if (acctTab==='security') tabHtml='<section class="ua-security ua-panel">'+tabHtml+'</section>';
-    if (acctTab==='network'&&!sg&&!isConsumer) tabHtml='<section class="ua-panel ua-network">'+tabHtml+'</section>';
     var title=acctTab==='overview'?regCopy('My account','Akaun saya','个人中心'):titles[acctTab];
     root.dataset.view=acctTab;document.title=title+' · ELKEN';document.documentElement.lang=S.lang==='cn'?'zh-Hans':S.lang==='bm'?'ms':'en';
-    var nav=accountTabs.filter(function(k){return !sg || !['coupons','network'].includes(k);}).map(function(k){return tabButton(k,'ua-nav-item');}).join('');
+    var nav=accountTabs.filter(visibleTab).map(function(k){return tabButton(k,'ua-nav-item');}).join('');
     var back=acctTab==='overview'?'':'<button type="button" class="ua-back ua-link" data-acct-tab="overview">‹ '+esc(regCopy('Back to my account','Kembali ke akaun saya','返回个人中心'))+'</button>';
     root.innerHTML='<div class="ek-acct-shell ua-shell"><nav class="ek-acct-nav ua-nav" aria-label="'+esc(accountMenuTitle())+'"><p class="ua-kicker">MY ACCOUNT</p>'+nav+'</nav><div class="ua-content">'+back+'<header class="ua-page-title"><p class="ua-kicker">'+eyebrows[acctTab]+'</p><h1 id="ekAccountTitle" tabindex="-1">'+esc(title)+'</h1></header><div class="ek-acct-main ua-main">'+tabHtml+'</div></div></div>';
     $$('[data-acct-tab]',root).forEach(function(b){b.onclick=function(){changeAccountTab(b.dataset.acctTab);};});
-    bindAccountOrderTools(root);
-    var shopBtn=$('#ekAcctShopBtn',root),outBtn=$('#ekAcctOutBtn',root);if(shopBtn)shopBtn.onclick=openCatalog;if(outBtn)outBtn.onclick=endSharedSession;
-    var invite=$('#ekInviteNow',root);
-    if(invite){
-      var share=$('#ekInviteShare',root),refInput=$('#ekRefLinkInput',root),feedback=$('#ekInviteFeedback',root);
-      invite.addEventListener('click',function(){share.hidden=!share.hidden;invite.setAttribute('aria-expanded',String(!share.hidden));feedback.textContent='';if(!share.hidden){refInput.focus();refInput.select();}});
-      share.addEventListener('keydown',function(e){if(e.key==='Escape'){share.hidden=true;invite.setAttribute('aria-expanded','false');invite.focus();}});
-      $('#ekCopyRefBtn',root).addEventListener('click',async function(){
-        try{await navigator.clipboard.writeText(refInput.value);feedback.textContent=T('copiedToast');}
-        catch(e){refInput.focus();refInput.select();feedback.textContent=regCopy('Link selected. Copy it to share.','Pautan dipilih. Salin untuk dikongsi.','链接已选中，请手动复制后分享。');}
-      });
-    }
-    $$('[data-order-detail]', root).forEach(function (btn) {
+    bindAccountOrderTools(root,myOrders,!isConsumer,function bindActions(scope){
+    $$('[data-order-detail]', scope).forEach(function (btn) {
       btn.addEventListener('click', function () {
         var ordNo = btn.getAttribute('data-order-detail');
         var ord = myOrders.find(function(o){return o.orderNo===ordNo;});
         if (!ord) return;
-        var showOrdBv = !isConsumer && !ord.purchasedAsConsumer;
+        var state=orderState(ord),invoiceAllowed=!ord.sample&&state==='done';
+        var showOrdBv = !isConsumer && !ord.purchasedAsConsumer && !['pending','cancelled'].includes(state);
         var dt = ord.createdAt ? new Date(ord.createdAt).toLocaleString() : 'Today';
         var itemList = resolveOrderItems(ord);
 
@@ -3190,10 +3258,10 @@
           '</div>';
         }).join('') + '</div>';
 
-        var shipVal = ord.shippingFee != null ? (ord.shippingFee === 0 ? 'FREE (RM 0.00)' : money(ord.shippingFee)) : 'FREE (RM 0.00)';
+        var shipVal = money(ord.shippingFee||0);
         var subVal = ord.subtotal != null ? money(ord.subtotal) : money(ord.totalPaid);
         var recName = ord.recipName || m.name || '';
-        var recPhone = ord.recipPhone || m.phone || '';
+        var recPhone = ord.sample?'':ord.recipPhone || m.phone || '';
         var recAddr = ord.addr || (ord.deliveryMethod === 'home_delivery' ? (m.address || '') : (ord.deliveryLabel || ''));
 
         var w = modalShell(T('orderDetailTitle') + ' · ' + ord.orderNo,
@@ -3213,28 +3281,30 @@
           (ord.couponDiscount > 0 ? '<div class="ek-site-co__row"><span>' + esc(T('couponDiscount')) + (ord.couponCode ? ' (' + esc(ord.couponCode) + ')' : '') + '</span><b style="color:#047857">-' + money(ord.couponDiscount) + '</b></div>' : '') +
           '<div class="ek-site-co__row"><span>' + esc(T('shipFee')) + '</span><span>' + shipVal + '</span></div>' +
           (showOrdBv ? '<div class="ek-site-co__row"><span>' + esc(T('bvCredited')) + '</span><b>+' + (ord.totalPv || 0).toLocaleString() + ' BV</b></div>' : '') +
+          (ord.orderAmount!=null&&['pending','cancelled'].includes(state)?'<div class="ek-site-co__row"><span>'+esc(state==='pending'?T('totalPayable'):regCopy('Order total','Jumlah pesanan','订单金额'))+'</span><b>'+money(ord.orderAmount)+'</b></div>':'')+
           '<div class="ek-site-co__row"><span>' + esc(T('totalPaid')) + '</span><b>' + money(ord.totalPaid) + '</b></div>' +
-          '<div class="ek-site-sst-note">' + esc(T('sstNote')) + '</div>' +
+          '<div class="ek-site-sst-note">' + esc(ord.sample?regCopy('Demo order. No payment or points recorded.','Pesanan demo. Tiada bayaran atau mata direkodkan.','示例订单，不产生实际扣款或积分。'):T('sstNote')) + '</div>' +
           '<div class="ek-od-actions">' +
-            '<button type="button" class="ek-site-btn-sm ek-site-btn-sm--ghost" id="ekOrdInvoiceBtn">' + esc(T('downloadInvoice')) + '</button>' +
+            (invoiceAllowed?'<button type="button" class="ek-site-btn-sm ek-site-btn-sm--ghost" id="ekOrdInvoiceBtn">' + esc(T('downloadInvoice')) + '</button>':'') +
             '<button type="button" class="ek-site-modal__primary" id="ekOrdDetailClose">' + esc(T('done')) + '</button>' +
           '</div>',
           true);
-        $('#ekOrdInvoiceBtn', w).addEventListener('click', function () {
+        if(invoiceAllowed)$('#ekOrdInvoiceBtn', w).addEventListener('click', function () {
           downloadOrderInvoice(ord, m, isConsumer);
           toast(T('invoiceDownloaded', { no: ord.orderNo }));
         });
         $('#ekOrdDetailClose', w).addEventListener('click', function () { closeModal(w); });
       });
     });
-    $$('[data-order-invoice]', root).forEach(function (btn) {
+    $$('[data-order-invoice]', scope).forEach(function (btn) {
       btn.addEventListener('click', function () {
         var ordNo = btn.getAttribute('data-order-invoice');
         var ord = myOrders.find(function(o){return o.orderNo===ordNo;});
-        if (!ord) return;
+        if (!ord||ord.sample||orderState(ord)!=='done') return;
         downloadOrderInvoice(ord, m, isConsumer);
         toast(T('invoiceDownloaded', { no: ord.orderNo }));
       });
+    });
     });
     if ($('#ekClaimCouponBtn', root)) {
       $('#ekClaimCouponBtn', root).addEventListener('click', function () {
@@ -3278,11 +3348,16 @@
     $$('[data-coupon-filter]', root).forEach(function (b) {
       b.addEventListener('click', function () {
         couponFilter = b.getAttribute('data-coupon-filter');
-        renderAccountPage();
+        renderAccountPage();$('.ek-coupon-filter.is-on',root).focus({preventScroll:true});
       });
     });
     $$('[data-coupon-use]', root).forEach(function (b) {
-      b.addEventListener('click', function () { openCatalog(); });
+      b.addEventListener('click',function(){
+        var c=availCoupons.find(function(x){return x.id===b.dataset.couponUse;});
+        if(!c||couponState(c)!=='available'){renderAccountPage();return;}
+        try{sessionStorage.setItem('ek_wallet_choice',JSON.stringify({member:m.id,market:market.code,id:c.id}));}catch(e){}
+        openCatalog();
+      });
     });
     if ($('#ekSaveProfile', root)) {
       $('#ekSaveProfile', root).addEventListener('click', function () {
@@ -3583,6 +3658,7 @@
     if(!memberChanged&&!cartChanged&&!langChanged)return;
     var identityChanged=(next&&next.id)!==(S.member&&S.member.id), roleChanged=(next&&next.memberType)!==(S.member&&S.member.memberType);
     S.member=next; S.cart=items; S.lang=lang;
+    if((cartChanged||langChanged) && $('.ek-join-offer'))closeModal($('.ek-join-offer')); // Re-evaluate eligibility on the next checkout attempt.
     if(identityChanged || roleChanged){
       if(next)clearCheckoutReferral();
       // Discard forms/closures scoped to the previous visitor before accepting another action.
@@ -3602,6 +3678,7 @@
   function init() {
     if(siteReady)return; siteReady=true;
     if(location.hash==='#shop'&&!$('#ekStoreRoot')){replacePage(storeHref()+location.search);return;}
+    normalizeCustomerNumbers();
     S.member=readCurrentMembership();
     restoreCommerce();
     injectHeaderCart();
@@ -3609,7 +3686,6 @@
     updateMemberUI();
     bindShopNav();
     bootStore();
-    bootRegistration();
     if($('#directMember') && typeof window.startDirectEnrolment==='function'){
       window.startDirectEnrolment({language:function(){return S.lang;},sg:sg,esc:esc,url:function(p){return market.href(asset(p));},
         countries:OP_COUNTRIES.map(function(c){return c.name;}),stops:STOCKISTS.map(function(s){return {id:s.id,name:s.name};}),
@@ -3628,13 +3704,13 @@
     }
     renderUpgradePage();
     renderAccountPage();
-    if ($('#ekAccountRoot')) window.addEventListener('hashchange',function(){var key=accountTabFromUrl();if(key!==acctTab){acctTab=key;renderAccountPage();window.scrollTo(0,0);}});
+    if ($('#ekAccountRoot')) window.addEventListener('hashchange',function(){var key=accountTabFromUrl();if(key!==acctTab||location.hash==='#network'){acctTab=key;renderAccountPage();window.scrollTo(0,0);}});
     bootCheckout();
     if (!$('#ekAccountRoot') && !$('#ekCheckoutRoot') && location.hash === '#cart') openDrawer();
     showRegistrationFlash();
     window.addEventListener('storage',function(e){
       if(e.key===null || (memberShopEligible(S.member)&&e.key===sampleCartKey(S.member)) || [REG_KEY,'ek_site_member',cartKey,'ek_site_lang'].includes(e.key))syncPeerState();
-      if((e.key===ORD_KEY||e.key===REG_KEY)&&acctTab==='network'&&S.member&&S.member.memberType!=='consumer'&&$('#ekAccountRoot'))renderAccountPage();
+      if(e.key===ORD_KEY&&['orders','overview'].includes(acctTab)&&S.member&&$('#ekAccountRoot'))renderAccountPage();
     });
     window.addEventListener('focus',syncPeerState);
     document.addEventListener('visibilitychange',function(){if(!document.hidden)syncPeerState();});
